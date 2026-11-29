@@ -1,12 +1,13 @@
 // Skill pills sized by how often each technology is used.
 
 import { portfolio } from '../data/portfolio'
+import FadeInSection from './FadeInSection'
 
 function Technologies() {
   const { technologies } = portfolio
 
   return (
-    <section id="skills">
+    <FadeInSection id="skills">
       <div className="wrap">
         <div className="tile skills-tile">
           <div className="head-row">
@@ -23,7 +24,7 @@ function Technologies() {
           </div>
         </div>
       </div>
-    </section>
+    </FadeInSection>
   )
 }
 

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import type { ContactLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
+import FadeInSection from './FadeInSection'
 
 interface FormValues {
   name: string
@@ -56,7 +57,7 @@ function Contact() {
   }
 
   return (
-    <section id="contact">
+    <FadeInSection id="contact">
       <div className="wrap contact-grid">
         <div className="tile status-tile">
           <div>
@@ -125,7 +126,7 @@ function Contact() {
           </form>
         </div>
       </div>
-    </section>
+    </FadeInSection>
   )
 }
 

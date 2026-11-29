@@ -2,12 +2,13 @@
 
 import { portfolio } from '../data/portfolio'
 import ProjectCard from './ProjectCard'
+import FadeInSection from './FadeInSection'
 
 function Projects() {
   const { projects } = portfolio
 
   return (
-    <section id="projects">
+    <FadeInSection id="projects">
       <div className="wrap">
         <div className="head-row">
           <span className="tag-mark tag-cyan" />
@@ -21,7 +22,7 @@ function Projects() {
           ))}
         </div>
       </div>
-    </section>
+    </FadeInSection>
   )
 }
 

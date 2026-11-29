@@ -3,10 +3,23 @@
 import { useEffect, useRef, useState } from 'react'
 import type { NavLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
+import ThemeToggle from './ThemeToggle'
+import { useActiveSection } from '../hooks/useActiveSection'
 
-function NavAnchor({ link, onNavigate }: { link: NavLink; onNavigate: () => void }) {
+interface NavAnchorProps {
+  link: NavLink
+  onNavigate: () => void
+  isActive?: boolean
+}
+
+function NavAnchor({ link, onNavigate, isActive = false }: NavAnchorProps) {
   return (
-    <a href={link.href} onClick={onNavigate}>
+    <a
+      href={link.href}
+      onClick={onNavigate}
+      className={isActive ? 'active' : undefined}
+      aria-current={isActive ? 'location' : undefined}
+    >
       {link.label}
     </a>
   )
@@ -14,6 +27,7 @@ function NavAnchor({ link, onNavigate }: { link: NavLink; onNavigate: () => void
 
 function Navbar() {
   const { navbar } = portfolio
+  const activeSection = useActiveSection()
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isMobileOpen, setIsMobileOpen] = useState(false)
   const dropdownRef = useRef<HTMLDivElement>(null)
@@ -80,13 +94,21 @@ function Navbar() {
 
           <div id="primary-navigation" className={`nav-links ${isMobileOpen ? 'show' : ''}`}>
             {navbar.primaryLinks.map((link) => (
-              <NavAnchor key={link.label} link={link} onNavigate={closeMenus} />
+              <NavAnchor
+                key={link.label}
+                link={link}
+                onNavigate={closeMenus}
+                isActive={link.href === `#${activeSection}`}
+              />
             ))}
 
             <div className="nav-dropdown" ref={dropdownRef}>
               <button
                 type="button"
-                className={`dropdown-btn ${isDropdownOpen ? 'open' : ''}`}
+                className={`dropdown-btn ${isDropdownOpen ? 'open' : ''} ${
+                  activeSection === 'projects' ? 'active' : ''
+                }`}
+                aria-current={activeSection === 'projects' ? 'location' : undefined}
                 aria-haspopup="true"
                 aria-expanded={isDropdownOpen}
                 aria-controls="projects-menu"
@@ -106,7 +128,12 @@ function Navbar() {
             </div>
 
             {navbar.secondaryLinks.map((link) => (
-              <NavAnchor key={link.label} link={link} onNavigate={closeMenus} />
+              <NavAnchor
+                key={link.label}
+                link={link}
+                onNavigate={closeMenus}
+                isActive={link.href === `#${activeSection}`}
+              />
             ))}
 
             <a href="#contact" className="btn btn-primary mobile-cta" onClick={closeMenus}>
@@ -114,9 +141,12 @@ function Navbar() {
             </a>
           </div>
 
-          <a href="#contact" className="btn btn-primary nav-cta" onClick={closeMenus}>
-            {navbar.ctaLabel}
-          </a>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <a href="#contact" className="btn btn-primary nav-cta" onClick={closeMenus}>
+              {navbar.ctaLabel}
+            </a>
+          </div>
         </nav>
       </div>
     </header>

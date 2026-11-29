@@ -65,6 +65,9 @@
   --panel-line: rgba(255, 255, 255, 0.09);
   --ink: #f6f3ff;
   --muted: #ada3cc;
+  --nav-ink: #f6f3ff;
+  --nav-muted: #ada3cc;
+  --grid-line: rgba(255, 255, 255, 0.035);
 
   --pink: #ff2e9a;
   --cyan: #31f1e0;
@@ -83,20 +86,24 @@
   --font-heading: 'Fraunces', Georgia, serif;
 }
 
+/* Light palette keeps the original accent colors and the dark nav surfaces. */
+:root[data-theme='light'] {
+  --bg: #f6f3ff;
+  --bg-2: #ebe6f7;
+  --panel: #ffffff;
+  --panel-line: rgba(10, 7, 22, 0.12);
+  --ink: #150e2a;
+  --muted: #5c527a;
+  --grid-line: rgba(10, 7, 22, 0.05);
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *::before,
   *::after {
@@ -114,6 +121,9 @@ body {
   -webkit-font-smoothing: antialiased;
   position: relative;
   overflow-x: hidden;
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
 }
 
 a {

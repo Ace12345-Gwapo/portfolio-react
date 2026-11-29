@@ -1,12 +1,13 @@
 // Bento grid describing the four kinds of work Ace builds.
 
 import { portfolio } from '../data/portfolio'
+import FadeInSection from './FadeInSection'
 
 function WhatIBuild() {
   const { build } = portfolio
 
   return (
-    <section id="build">
+    <FadeInSection id="build">
       <div className="wrap">
         <div className="head-row">
           <span className="tag-mark tag-pink" />
@@ -24,7 +25,7 @@ function WhatIBuild() {
           ))}
         </div>
       </div>
-    </section>
+    </FadeInSection>
   )
 }
 

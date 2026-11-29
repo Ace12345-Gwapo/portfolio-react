@@ -1,13 +1,15 @@
 // Hero section with the animated avatar frame and orbiting technology badges.
 
-import profileImage from '../assets/profile.png'
 import { portfolio } from '../data/portfolio'
+import FadeInSection from './FadeInSection'
+import LiveClock from './LiveClock'
+import ProfilePortrait from './ProfilePortrait'
 
 function Hero() {
   const { hero } = portfolio
 
   return (
-    <section className="hero" id="home">
+    <FadeInSection className="hero" id="home">
       <div className="wrap hero-grid">
         <div className="hero-intro">
           <span className="eyebrow-glow">{hero.eyebrow}</span>
@@ -28,20 +30,17 @@ function Hero() {
         </div>
 
         <div className="hero-photo-tile">
+          <LiveClock />
           {hero.orbitIcons.map((icon) => (
             <span key={icon.label} className={`orbit-icon ${icon.className}`}>
               {icon.label}
             </span>
           ))}
-          <div className="avatar-frame">
-            <div className="avatar-inner">
-              <img src={profileImage} alt="Ace F. Dumandagan" />
-            </div>
-          </div>
+          <ProfilePortrait />
           <div className="photo-caption">{hero.caption}</div>
         </div>
       </div>
-    </section>
+    </FadeInSection>
   )
 }
 
