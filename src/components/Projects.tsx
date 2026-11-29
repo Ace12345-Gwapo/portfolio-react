@@ -1,27 +1,75 @@
-// Projects section: renders the portfolio data through ProjectCard.
-
+import { useCallback, useMemo, useState } from 'react'
+import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
-import ProjectCard from './ProjectCard'
+import type { Project, ProjectFilterId } from '../data/portfolio'
+import { revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
+import ProjectCard from './ProjectCard'
+import ProjectModal from './ProjectModal'
 
 function Projects() {
   const { projects } = portfolio
+  const [activeFilter, setActiveFilter] = useState<ProjectFilterId>('all')
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null)
+  const closeModal = useCallback(() => setSelectedProject(null), [])
+
+  const visibleProjects = useMemo(
+    () =>
+      activeFilter === 'all'
+        ? projects.items
+        : projects.items.filter((project) => project.category === activeFilter),
+    [activeFilter, projects.items],
+  )
 
   return (
     <FadeInSection id="projects">
       <div className="wrap">
-        <div className="head-row">
+        <motion.div className="head-row" variants={revealItem}>
           <span className="tag-mark tag-cyan" />
           <h2>{projects.title}</h2>
-        </div>
-        <p className="lede">{projects.lede}</p>
+        </motion.div>
+        <motion.p className="lede" variants={revealItem}>
+          {projects.lede}
+        </motion.p>
 
-        <div className="project-grid">
-          {projects.items.map((project) => (
-            <ProjectCard key={project.title} project={project} />
-          ))}
-        </div>
+        <LayoutGroup id="project-filters">
+          <motion.div
+            className="project-filters"
+            role="group"
+            aria-label="Filter projects"
+            variants={revealItem}
+          >
+            {projects.filters.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                className={activeFilter === filter.id ? 'active' : undefined}
+                aria-pressed={activeFilter === filter.id}
+                onClick={() => setActiveFilter(filter.id)}
+              >
+                {activeFilter === filter.id && (
+                  <motion.span
+                    layoutId="project-filter-active"
+                    className="filter-active-pill"
+                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                  />
+                )}
+                <span className="filter-label">{filter.label}</span>
+              </button>
+            ))}
+          </motion.div>
+        </LayoutGroup>
+
+        <motion.div className="project-grid" layout variants={revealItem}>
+          <AnimatePresence mode="popLayout">
+            {visibleProjects.map((project) => (
+              <ProjectCard key={project.title} project={project} onOpen={setSelectedProject} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
+
+      <ProjectModal project={selectedProject} onClose={closeModal} />
     </FadeInSection>
   )
 }

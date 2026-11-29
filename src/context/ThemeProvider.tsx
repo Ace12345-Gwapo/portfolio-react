@@ -8,10 +8,19 @@ const STORAGE_KEY = 'portfolio-theme'
 // Storage can be unavailable (private mode, embedded previews), so reads are guarded.
 function readStoredTheme(): Theme {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'
+    const stored = window.localStorage.getItem(STORAGE_KEY)
+    if (stored === 'light' || stored === 'dark') return stored
   } catch {
-    return 'dark'
+    // Fall through to the system preference.
   }
+
+  try {
+    if (window.matchMedia('(prefers-color-scheme: light)').matches) return 'light'
+  } catch {
+    // Fall through to the dark default.
+  }
+
+  return 'dark'
 }
 
 export default function ThemeProvider({ children }: { children: ReactNode }) {
