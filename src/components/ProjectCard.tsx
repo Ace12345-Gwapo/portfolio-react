@@ -1,10 +1,38 @@
-// One reusable card; the variant class preserves the original bento spans.
-
+import { ArrowUpRight } from 'lucide-react'
+import { motion } from 'motion/react'
 import type { Project } from '../data/portfolio'
+import { useTilt } from '../hooks/useTilt'
 
-function ProjectCard({ project }: { project: Project }) {
+interface ProjectCardProps {
+  project: Project
+  onOpen: (project: Project) => void
+}
+
+function ProjectCard({ project, onOpen }: ProjectCardProps) {
+  const { ref, onPointerMove, onPointerLeave, reduceMotion } = useTilt<HTMLElement>()
+
   return (
-    <article className={`tile ${project.variant}`}>
+    <motion.article
+      ref={ref}
+      layout
+      className={`tile spotlight-card project-card ${project.variant}`}
+      role="button"
+      tabIndex={0}
+      aria-label={`View details for ${project.title}`}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.25, ease: [0.22, 1, 0.36, 1] }}
+      onClick={() => onOpen(project)}
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault()
+          onOpen(project)
+        }
+      }}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+    >
       {project.badge && <span className="flagship-badge">{project.badge}</span>}
       <div className="project-body">
         <h3>{project.title}</h3>
@@ -16,8 +44,13 @@ function ProjectCard({ project }: { project: Project }) {
             </span>
           ))}
         </div>
+        {project.href && (
+          <span className="project-link-hint">
+            View live project <ArrowUpRight size={15} aria-hidden="true" />
+          </span>
+        )}
       </div>
-    </article>
+    </motion.article>
   )
 }
 

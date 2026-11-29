@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { useFadeInOnScroll } from '../hooks/useFadeInOnScroll'
+import { motion, useReducedMotion } from 'motion/react'
+import { revealContainer } from '../motion/variants'
 
 interface FadeInSectionProps {
   id: string
@@ -7,14 +8,29 @@ interface FadeInSectionProps {
   children: ReactNode
 }
 
-// Keeps each section's original markup while adding the reveal behaviour.
+// Sections reveal once; reduced-motion users get the plain markup immediately.
 export default function FadeInSection({ id, className = '', children }: FadeInSectionProps) {
-  const { ref, isVisible } = useFadeInOnScroll<HTMLElement>()
-  const classes = [className, 'fade-section', isVisible ? 'is-visible' : ''].filter(Boolean).join(' ')
+  const reduceMotion = useReducedMotion()
+  const classes = [className, 'fade-section'].filter(Boolean).join(' ')
+
+  if (reduceMotion) {
+    return (
+      <section id={id} className={classes}>
+        {children}
+      </section>
+    )
+  }
 
   return (
-    <section ref={ref} id={id} className={classes}>
+    <motion.section
+      id={id}
+      className={classes}
+      variants={revealContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.12 }}
+    >
       {children}
-    </section>
+    </motion.section>
   )
 }

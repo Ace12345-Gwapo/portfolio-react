@@ -2,8 +2,12 @@
 
 export type Accent = 'pink' | 'cyan' | 'violet' | 'lime'
 export type PillSize = 'core' | 'mid' | 'light'
-export type ProjectVariant = 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6'
+export type ProjectVariant = 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6' | 'p7'
 export type OrbitIconClass = 'html' | 'css' | 'js' | 'php' | 'sql' | 'py'
+export type BuildIconName = 'campus' | 'mobile' | 'learning' | 'practice'
+export type ProjectCategory = 'capstone' | 'web' | 'mobile' | 'practice'
+export type ProjectFilterId = ProjectCategory | 'all'
+export type TimelineIconName = 'current' | 'projects' | 'opportunities'
 
 export interface NavLink {
   label: string
@@ -45,9 +49,15 @@ export interface HeroContent {
 export interface BuildItem {
   className: 'b1' | 'b2' | 'b3' | 'b4'
   accent: Accent
+  icon: BuildIconName
   title: string
   description: string
   mutedOnDark?: boolean
+}
+
+export interface FilterOption {
+  id: ProjectFilterId
+  label: string
 }
 
 export interface SkillPill {
@@ -57,10 +67,19 @@ export interface SkillPill {
 
 export interface Project {
   variant: ProjectVariant
+  category: ProjectCategory
   badge?: string
   title: string
   description: string
   tags: string[]
+  href?: string
+}
+
+export interface TimelineItem {
+  icon: TimelineIconName
+  accent: Accent
+  title: string
+  text: string
 }
 
 export interface ContactLink {
@@ -73,7 +92,10 @@ export interface ContactFormContent {
   emailLabel: string
   messageLabel: string
   submitLabel: string
+  submittingLabel: string
   successMessage: string
+  formspreeSuccessMessage: string
+  formspreeErrorMessage: string
   requiredMessage: string
   invalidEmailMessage: string
 }
@@ -105,7 +127,21 @@ export interface PortfolioContent {
   projects: {
     title: string
     lede: string
+    filters: FilterOption[]
     items: Project[]
+  }
+  timeline: {
+    title: string
+    lede: string
+    items: TimelineItem[]
+  }
+  stats: {
+    title: string
+    lede: string
+  }
+  resume: {
+    label: string
+    placeholderLabel: string
   }
   contact: ContactContent
   footer: {
@@ -158,6 +194,7 @@ export const portfolio: PortfolioContent = {
       {
         className: 'b1',
         accent: 'pink',
+        icon: 'campus',
         title: 'Campus systems',
         description:
           "Tournament management and instructor attendance tools built for real use at TCGC — role-based access, live data, and schedules that don't double-book.",
@@ -165,6 +202,7 @@ export const portfolio: PortfolioContent = {
       {
         className: 'b2',
         accent: 'violet',
+        icon: 'mobile',
         title: 'Mobile apps',
         description:
           'Flutter apps wired up to Firebase, Supabase, and SQLite — where I learn how a real backend behaves outside the classroom.',
@@ -173,6 +211,7 @@ export const portfolio: PortfolioContent = {
       {
         className: 'b3',
         accent: 'lime',
+        icon: 'learning',
         title: 'Learning tools',
         description:
           'Browser games and analyzers built around compiler and grammar concepts, made to explain themselves as you play.',
@@ -180,6 +219,7 @@ export const portfolio: PortfolioContent = {
       {
         className: 'b4',
         accent: 'cyan',
+        icon: 'practice',
         title: 'Small practice builds',
         description:
           'API projects, CRUD apps, and single-file experiments — the fast, low-stakes builds I use to try out something new.',
@@ -209,9 +249,17 @@ export const portfolio: PortfolioContent = {
   projects: {
     title: 'Projects',
     lede: 'A mix of capstone work, coursework, and things I built to figure out how something works.',
+    filters: [
+      { id: 'all', label: 'All' },
+      { id: 'capstone', label: 'Capstone' },
+      { id: 'web', label: 'Web' },
+      { id: 'mobile', label: 'Mobile' },
+      { id: 'practice', label: 'Practice' },
+    ],
     items: [
       {
         variant: 'p1',
+        category: 'capstone',
         badge: 'Capstone project',
         title: 'TCGC Sport Hub',
         description:
@@ -220,6 +268,7 @@ export const portfolio: PortfolioContent = {
       },
       {
         variant: 'p2',
+        category: 'web',
         title: 'Good Appearance App',
         description:
           'A modern single-page web application designed with a clean and user-friendly interface. Built to provide an organized and responsive experience, with interactive features powered by JavaScript and a structured layout using HTML and CSS.',
@@ -227,6 +276,7 @@ export const portfolio: PortfolioContent = {
       },
       {
         variant: 'p3',
+        category: 'mobile',
         title: 'Instructor Attendance Monitoring System',
         description:
           'A Flutter app for tracking instructor attendance, with role-based views, an attendance history log, and profile photo uploads.',
@@ -234,6 +284,7 @@ export const portfolio: PortfolioContent = {
       },
       {
         variant: 'p4',
+        category: 'practice',
         title: 'Lexical Analyzer',
         description:
           'A coursework project that breaks source code into tokens — a first look at how a compiler reads code before it can run.',
@@ -241,19 +292,67 @@ export const portfolio: PortfolioContent = {
       },
       {
         variant: 'p5',
+        category: 'web',
         title: 'EduTracker',
         description:
           'An academic tracking tool for keeping coursework, grades, and deadlines in one place instead of scattered across notes.',
         tags: ['HTML', 'JavaScript'],
       },
       {
+        variant: 'p7',
+        category: 'web',
+        badge: 'Live demo',
+        title: 'Workout Log',
+        description:
+          'A React + TypeScript workout log with Firebase Auth and Firestore, offline sync, and an admin dashboard.',
+        tags: ['React', 'TypeScript', 'Firebase Auth', 'Firestore', 'Offline sync'],
+        href: 'https://react-backin.web.app',
+      },
+      {
         variant: 'p6',
+        category: 'practice',
         title: 'Rick and Morty API Explorer',
         description:
           'A practice build for working with external data — pulling character info from the public Rick and Morty API and making it searchable.',
         tags: ['JavaScript', 'REST API'],
       },
     ],
+  },
+
+  timeline: {
+    title: 'Path so far',
+    lede: 'Where the work comes from, and what I am looking for next.',
+    items: [
+      {
+        icon: 'current',
+        accent: 'pink',
+        title: 'Currently',
+        text: 'BSCS student at Tangub City Global College.',
+      },
+      {
+        icon: 'projects',
+        accent: 'violet',
+        title: 'Project work',
+        text:
+          'Capstone and coursework builds — tournament systems, attendance trackers, and small tools that make a process less annoying.',
+      },
+      {
+        icon: 'opportunities',
+        accent: 'cyan',
+        title: 'Open to',
+        text: 'Internships, freelance opportunities, and collaborations on interesting projects.',
+      },
+    ],
+  },
+
+  stats: {
+    title: 'By the numbers',
+    lede: 'Counts taken directly from this portfolio.',
+  },
+
+  resume: {
+    label: 'Resume PDF',
+    placeholderLabel: 'Placeholder — add public/resume.pdf',
   },
 
   contact: {
@@ -274,7 +373,10 @@ export const portfolio: PortfolioContent = {
       emailLabel: 'Email address',
       messageLabel: 'Message',
       submitLabel: 'Send message',
+      submittingLabel: 'Sending…',
       successMessage: 'Draft opened in your email app — send it to reach me.',
+      formspreeSuccessMessage: 'Message sent. Thanks for reaching out.',
+      formspreeErrorMessage: 'Could not send right now. Please try again or use the email link above.',
       requiredMessage: 'Please fill in all fields.',
       invalidEmailMessage: 'Enter a valid email address.',
     },

@@ -1,6 +1,8 @@
 // Hero section with the animated avatar frame and orbiting technology badges.
 
+import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
+import { revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
 import LiveClock from './LiveClock'
 import ProfilePortrait from './ProfilePortrait'
@@ -11,7 +13,7 @@ function Hero() {
   return (
     <FadeInSection className="hero" id="home">
       <div className="wrap hero-grid">
-        <div className="hero-intro">
+        <motion.div className="hero-intro" variants={revealItem}>
           <span className="eyebrow-glow">{hero.eyebrow}</span>
           <h1>
             {hero.headingStart}
@@ -27,9 +29,9 @@ function Hero() {
               {hero.secondaryCta.label}
             </a>
           </div>
-        </div>
+        </motion.div>
 
-        <div className="hero-photo-tile">
+        <motion.div className="hero-photo-tile" variants={revealItem}>
           <LiveClock />
           {hero.orbitIcons.map((icon) => (
             <span key={icon.label} className={`orbit-icon ${icon.className}`}>
@@ -38,7 +40,7 @@ function Hero() {
           ))}
           <ProfilePortrait />
           <div className="photo-caption">{hero.caption}</div>
-        </div>
+        </motion.div>
       </div>
     </FadeInSection>
   )

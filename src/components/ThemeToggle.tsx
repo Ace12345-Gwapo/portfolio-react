@@ -1,9 +1,45 @@
+import type { MouseEvent } from 'react'
+import { flushSync } from 'react-dom'
+import { useReducedMotion } from 'motion/react'
 import { useTheme } from '../hooks/useTheme'
+
+type ViewTransitionDocument = Document & {
+  startViewTransition?: (callback: () => void) => { finished: Promise<void> }
+}
 
 // Compact navbar control; the icon reflects the theme that will be shown after a click.
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
+  const reduceMotion = useReducedMotion()
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
+
+  const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect()
+    const x = rect.left + rect.width / 2
+    const y = rect.top + rect.height / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y),
+    )
+    const root = document.documentElement
+    root.style.setProperty('--reveal-x', `${x}px`)
+    root.style.setProperty('--reveal-y', `${y}px`)
+    root.style.setProperty('--reveal-radius', `${radius}px`)
+
+    const applyTheme = () => flushSync(toggleTheme)
+    const doc = document as ViewTransitionDocument
+
+    if (!reduceMotion && doc.startViewTransition) {
+      doc.startViewTransition(applyTheme)
+      return
+    }
+
+    if (!reduceMotion) {
+      root.classList.add('theme-fading')
+      window.setTimeout(() => root.classList.remove('theme-fading'), 800)
+    }
+    applyTheme()
+  }
 
   return (
     <button
@@ -11,7 +47,7 @@ export default function ThemeToggle() {
       className="theme-toggle"
       aria-label={`Switch to ${nextTheme} theme`}
       title={`Switch to ${nextTheme} theme`}
-      onClick={toggleTheme}
+      onClick={handleClick}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         {theme === 'dark' ? (
