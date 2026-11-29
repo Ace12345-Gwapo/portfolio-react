@@ -12,6 +12,7 @@ import {
 import type { NavLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
 import { useActiveSection } from '../hooks/useActiveSection'
+import { useScrollLock } from '../hooks/useScrollLock'
 import ThemeToggle from './ThemeToggle'
 
 interface NavAnchorProps {
@@ -53,6 +54,8 @@ function Navbar() {
   const menuToggleRef = useRef<HTMLButtonElement>(null)
   const mobilePanelRef = useRef<HTMLDivElement>(null)
 
+  useScrollLock(isMobileOpen)
+
   useMotionValueEvent(scrollY, 'change', (value) => {
     setIsScrolled(value > 40)
   })
@@ -87,9 +90,7 @@ function Navbar() {
   useEffect(() => {
     if (!isMobileOpen) return
 
-    const previousOverflow = document.body.style.overflow
     const previousFocus = document.activeElement as HTMLElement | null
-    document.body.style.overflow = 'hidden'
     mobilePanelRef.current?.querySelector<HTMLElement>('a[href]')?.focus()
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -115,7 +116,6 @@ function Navbar() {
 
     document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', handleKeyDown)
       previousFocus?.focus()
     }
@@ -167,7 +167,6 @@ function Navbar() {
                     activeSection === 'projects' ? 'active' : ''
                   }`}
                   aria-current={activeSection === 'projects' ? 'location' : undefined}
-                  aria-haspopup="menu"
                   aria-expanded={isDropdownOpen}
                   aria-controls="projects-menu"
                   onClick={() => setIsDropdownOpen((open) => !open)}
@@ -189,15 +188,14 @@ function Navbar() {
                     <motion.ul
                       id="projects-menu"
                       className="dropdown-menu"
-                      role="menu"
                       initial={{ opacity: 0, y: -8, scale: 0.98 }}
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -8, scale: 0.98 }}
                       transition={{ duration: 0.18, ease: 'easeOut' }}
                     >
                       {navbar.dropdownLinks.map((link) => (
-                        <li key={link.label} role="none">
-                          <a href={link.href} role="menuitem" onClick={closeMenus}>
+                        <li key={link.label}>
+                          <a href={link.href} onClick={closeMenus}>
                             {link.label}
                           </a>
                         </li>

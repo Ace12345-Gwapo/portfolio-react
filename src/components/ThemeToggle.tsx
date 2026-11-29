@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { useReducedMotion } from 'motion/react'
@@ -11,9 +12,22 @@ type ViewTransitionDocument = Document & {
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
   const reduceMotion = useReducedMotion()
+  const fadeTimeoutRef = useRef<number | null>(null)
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
 
+  useEffect(
+    () => () => {
+      if (fadeTimeoutRef.current !== null) window.clearTimeout(fadeTimeoutRef.current)
+    },
+    [],
+  )
+
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    if (fadeTimeoutRef.current !== null) {
+      window.clearTimeout(fadeTimeoutRef.current)
+      fadeTimeoutRef.current = null
+    }
+
     const rect = event.currentTarget.getBoundingClientRect()
     const x = rect.left + rect.width / 2
     const y = rect.top + rect.height / 2
@@ -22,6 +36,7 @@ export default function ThemeToggle() {
       Math.max(y, window.innerHeight - y),
     )
     const root = document.documentElement
+    root.classList.remove('theme-fading')
     root.style.setProperty('--reveal-x', `${x}px`)
     root.style.setProperty('--reveal-y', `${y}px`)
     root.style.setProperty('--reveal-radius', `${radius}px`)
@@ -36,7 +51,10 @@ export default function ThemeToggle() {
 
     if (!reduceMotion) {
       root.classList.add('theme-fading')
-      window.setTimeout(() => root.classList.remove('theme-fading'), 800)
+      fadeTimeoutRef.current = window.setTimeout(() => {
+        root.classList.remove('theme-fading')
+        fadeTimeoutRef.current = null
+      }, 800)
     }
     applyTheme()
   }

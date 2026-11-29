@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 
 const STORAGE_KEY = 'portfolio-intro-seen'
@@ -16,6 +16,15 @@ export default function IntroOverlay() {
   const reduceMotion = useReducedMotion()
   const [isVisible, setIsVisible] = useState(() => !reduceMotion && !hasSeenIntro())
 
+  const skip = useCallback(() => {
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, '1')
+    } catch {
+      // The intro still closes even when storage is blocked.
+    }
+    setIsVisible(false)
+  }, [])
+
   useEffect(() => {
     if (reduceMotion) {
       try {
@@ -27,26 +36,19 @@ export default function IntroOverlay() {
     }
     if (!isVisible) return
 
-    const timerId = window.setTimeout(() => {
-      try {
-        window.sessionStorage.setItem(STORAGE_KEY, '1')
-      } catch {
-        // The intro still closes even when storage is blocked.
-      }
-      setIsVisible(false)
-    }, 1050)
-
+    const timerId = window.setTimeout(skip, 1050)
     return () => window.clearTimeout(timerId)
-  }, [isVisible, reduceMotion])
+  }, [isVisible, reduceMotion, skip])
 
-  const skip = () => {
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, '1')
-    } catch {
-      // The intro still closes even when storage is blocked.
+  useEffect(() => {
+    if (!isVisible) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') skip()
     }
-    setIsVisible(false)
-  }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [isVisible, skip])
 
   return (
     <AnimatePresence>
@@ -74,6 +76,7 @@ export default function IntroOverlay() {
             type="button"
             className="intro-skip"
             aria-label="Skip intro"
+            autoFocus
             onClick={(event) => {
               event.stopPropagation()
               skip()

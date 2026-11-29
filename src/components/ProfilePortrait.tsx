@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import darkPortrait from '../assets/Neon Purple Discipline Studio.png'
 import lightPortrait from '../assets/Discipline Builds Freedom Portrait.png'
 import type { Theme } from '../context/themeContext'
+import { useScrollLock } from '../hooks/useScrollLock'
 import { useTheme } from '../hooks/useTheme'
 
 const portraits = [
@@ -38,27 +39,41 @@ export default function ProfilePortrait() {
   const [isOpen, setIsOpen] = useState(false)
   const triggerRef = useRef<HTMLButtonElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const panelRef = useRef<HTMLDivElement>(null)
+
+  useScrollLock(isOpen)
 
   useEffect(() => {
     if (!isOpen) return
 
     const trigger = triggerRef.current
-    const bodyOverflow = document.body.style.overflow
-    const htmlOverflow = document.documentElement.style.overflow
-    document.body.style.overflow = 'hidden'
-    document.documentElement.style.overflow = 'hidden'
     closeRef.current?.focus()
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsOpen(false)
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setIsOpen(false)
+        return
+      }
+      if (event.key !== 'Tab' || !panelRef.current) return
+
+      const focusable = panelRef.current.querySelectorAll<HTMLElement>('button:not([disabled])')
+      if (!focusable.length) return
+
+      const first = focusable[0]
+      const last = focusable[focusable.length - 1]
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault()
+        last.focus()
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault()
+        first.focus()
+      }
     }
-    document.addEventListener('keydown', closeOnEscape)
+    document.addEventListener('keydown', handleKeyDown)
 
     return () => {
-      document.body.style.overflow = bodyOverflow
-      document.documentElement.style.overflow = htmlOverflow
-      document.removeEventListener('keydown', closeOnEscape)
-      trigger?.focus()
+      document.removeEventListener('keydown', handleKeyDown)
+      if (trigger && document.contains(trigger)) trigger.focus()
     }
   }, [isOpen])
 
@@ -79,6 +94,7 @@ export default function ProfilePortrait() {
       {isOpen &&
         createPortal(
           <div
+            ref={panelRef}
             className="portrait-viewer"
             role="dialog"
             aria-modal="true"

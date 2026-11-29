@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { Project } from '../data/portfolio'
+import { useScrollLock } from '../hooks/useScrollLock'
 
 interface ProjectModalProps {
   project: Project | null
@@ -13,11 +14,12 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
   const closeRef = useRef<HTMLButtonElement>(null)
   const reduceMotion = useReducedMotion()
 
+  useScrollLock(Boolean(project))
+
   useEffect(() => {
     if (!project) return
 
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const previousFocus = document.activeElement as HTMLElement | null
     closeRef.current?.focus()
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -44,8 +46,8 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
 
     document.addEventListener('keydown', handleKeyDown)
     return () => {
-      document.body.style.overflow = previousOverflow
       document.removeEventListener('keydown', handleKeyDown)
+      if (previousFocus && document.contains(previousFocus)) previousFocus.focus()
     }
   }, [project, onClose])
 

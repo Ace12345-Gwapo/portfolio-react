@@ -8,6 +8,7 @@ import FadeInSection from './FadeInSection'
 
 const emptyValues = { name: '', email: '', message: '' }
 type FormValues = typeof emptyValues
+type FieldErrors = Partial<Record<keyof FormValues, string>>
 
 function ContactLinkItem({ link }: { link: ContactLink }) {
   return link.href ? <a href={link.href}>{link.label}</a> : <span>{link.label}</span>
@@ -17,6 +18,7 @@ function Contact() {
   const { contact } = portfolio
   const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim()
   const [values, setValues] = useState<FormValues>(emptyValues)
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
   const [error, setError] = useState('')
   const [success, setSuccess] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -25,6 +27,7 @@ function Contact() {
     (field: keyof FormValues) =>
     (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setValues((current) => ({ ...current, [field]: event.target.value }))
+      setFieldErrors((current) => ({ ...current, [field]: '' }))
       setError('')
       setSuccess('')
     }
@@ -42,14 +45,18 @@ function Contact() {
     const name = values.name.trim()
     const email = values.email.trim()
     const message = values.message.trim()
+    const nextErrors: FieldErrors = {}
 
-    if (!name || !email || !message) {
-      setError(contact.form.requiredMessage)
-      setSuccess('')
-      return
+    if (!name) nextErrors.name = contact.form.requiredMessage
+    if (!email) nextErrors.email = contact.form.requiredMessage
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.email = contact.form.invalidEmailMessage
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      setError(contact.form.invalidEmailMessage)
+    if (!message) nextErrors.message = contact.form.requiredMessage
+
+    setFieldErrors(nextErrors)
+    if (Object.keys(nextErrors).length) {
+      setError('')
       setSuccess('')
       return
     }
@@ -114,9 +121,14 @@ function Contact() {
                 value={values.name}
                 onChange={updateField('name')}
                 autoComplete="name"
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'contact-form-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.name)}
+                aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
               />
+              {fieldErrors.name && (
+                <span id="contact-name-error" className="form-error" role="alert">
+                  {fieldErrors.name}
+                </span>
+              )}
             </label>
             <label htmlFor="contact-email">
               <span>{contact.form.emailLabel}</span>
@@ -127,9 +139,14 @@ function Contact() {
                 value={values.email}
                 onChange={updateField('email')}
                 autoComplete="email"
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'contact-form-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.email)}
+                aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
               />
+              {fieldErrors.email && (
+                <span id="contact-email-error" className="form-error" role="alert">
+                  {fieldErrors.email}
+                </span>
+              )}
             </label>
             <label htmlFor="contact-message">
               <span>{contact.form.messageLabel}</span>
@@ -139,9 +156,14 @@ function Contact() {
                 value={values.message}
                 onChange={updateField('message')}
                 rows={4}
-                aria-invalid={Boolean(error)}
-                aria-describedby={error ? 'contact-form-error' : undefined}
+                aria-invalid={Boolean(fieldErrors.message)}
+                aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
               />
+              {fieldErrors.message && (
+                <span id="contact-message-error" className="form-error" role="alert">
+                  {fieldErrors.message}
+                </span>
+              )}
             </label>
 
             <div className="honeypot" aria-hidden="true">
@@ -149,16 +171,17 @@ function Contact() {
               <input id="contact-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
             </div>
 
-            {error && (
-              <p id="contact-form-error" className="form-error" role="alert">
-                {error}
-              </p>
-            )}
-            {success && (
-              <p id="contact-form-success" className="form-success" role="status" aria-live="polite">
-                {success}
-              </p>
-            )}
+            <p id="contact-form-error" className={error ? 'form-error' : 'sr-only'} role="alert">
+              {error}
+            </p>
+            <p
+              id="contact-form-success"
+              className={success ? 'form-success' : 'sr-only'}
+              role="status"
+              aria-live="polite"
+            >
+              {success}
+            </p>
 
             <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
               {isSubmitting ? contact.form.submittingLabel : contact.form.submitLabel}

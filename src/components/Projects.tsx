@@ -20,6 +20,8 @@ function Projects() {
         : projects.items.filter((project) => project.category === activeFilter),
     [activeFilter, projects.items],
   )
+  const activeFilterLabel =
+    projects.filters.find((filter) => filter.id === activeFilter)?.label ?? 'All'
 
   return (
     <FadeInSection id="projects">
@@ -59,6 +61,10 @@ function Projects() {
             ))}
           </motion.div>
         </LayoutGroup>
+
+        <p className="sr-only" role="status" aria-live="polite">
+          {`Showing ${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'} in ${activeFilterLabel}.`}
+        </p>
 
         <motion.div className="project-grid" layout variants={revealItem}>
           <AnimatePresence mode="popLayout">

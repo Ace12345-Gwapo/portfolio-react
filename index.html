@@ -4,19 +4,39 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <link rel="apple-touch-icon" href="%BASE_URL%preview.png" />
+    <link rel="canonical" href="https://ace12345-gwapo.github.io/portfolio-react/" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0716" />
+    <script>
+      (() => {
+        try {
+          const stored = window.localStorage.getItem('portfolio-theme')
+          const theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark'
+          document.documentElement.dataset.theme = theme
+          const themeColor = document.querySelector('meta[name="theme-color"]')
+          if (themeColor) themeColor.content = theme === 'light' ? '#f6f3ff' : '#0a0716'
+        } catch {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
     <meta
       name="description"
       content="Ace F. Dumandagan — BSCS student at Tangub City Global College building web, mobile, and practice projects."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://ace12345-gwapo.github.io/portfolio-react/" />
     <meta property="og:title" content="Ace F. Dumandagan — Computer Science Student &amp; Developer" />
     <meta
       property="og:description"
       content="Ace F. Dumandagan — BSCS student at Tangub City Global College building web, mobile, and practice projects."
     />
-    <meta property="og:image" content="%BASE_URL%preview.png" />
+    <meta property="og:image" content="https://ace12345-gwapo.github.io/portfolio-react/preview.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -25,7 +45,7 @@
       name="twitter:description"
       content="Ace F. Dumandagan — BSCS student at Tangub City Global College building web, mobile, and practice projects."
     />
-    <meta name="twitter:image" content="%BASE_URL%preview.png" />
+    <meta name="twitter:image" content="https://ace12345-gwapo.github.io/portfolio-react/preview.png" />
     <title>Ace F. Dumandagan — Computer Science Student &amp; Developer</title>
   </head>
   <body>

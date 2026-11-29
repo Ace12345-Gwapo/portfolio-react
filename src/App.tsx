@@ -1,5 +1,6 @@
 // Page shell: ambient background plus the portfolio sections in order.
 
+import { MotionConfig } from 'motion/react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import WhatIBuild from './components/WhatIBuild'
@@ -19,7 +20,7 @@ function App() {
   useSmoothScroll()
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -45,7 +46,7 @@ function App() {
       <Footer />
       <IntroOverlay />
       <CustomCursor />
-    </>
+    </MotionConfig>
   )
 }
 
