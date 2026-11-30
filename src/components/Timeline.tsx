@@ -1,6 +1,7 @@
-import { BriefcaseBusiness, FileText, FolderGit2, GraduationCap } from 'lucide-react'
+import { BriefcaseBusiness, Download, ExternalLink, FileText, FolderGit2, GraduationCap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
+import resumePdf from '../assets/resume (1).pdf'
 import { portfolio } from '../data/portfolio'
 import type { TimelineIconName, TimelineItem } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
@@ -55,9 +56,17 @@ function Timeline() {
 
         <motion.div className="tile resume-tile" variants={revealItem}>
           <FileText size={24} aria-hidden="true" />
-          <div>
+          <div className="resume-copy">
             <h3>{resume.label}</h3>
-            <p>{resume.placeholderLabel}</p>
+            <p>{resume.description}</p>
+          </div>
+          <div className="resume-actions">
+            <a className="btn btn-outline" href={resumePdf} target="_blank" rel="noreferrer">
+              {resume.viewLabel} <ExternalLink size={16} aria-hidden="true" />
+            </a>
+            <a className="btn btn-primary" href={resumePdf} download>
+              {resume.downloadLabel} <Download size={16} aria-hidden="true" />
+            </a>
           </div>
         </motion.div>
       </div>

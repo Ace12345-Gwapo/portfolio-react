@@ -141,7 +141,9 @@ export interface PortfolioContent {
   }
   resume: {
     label: string
-    placeholderLabel: string
+    description: string
+    viewLabel: string
+    downloadLabel: string
   }
   contact: ContactContent
   footer: {
@@ -352,7 +354,9 @@ export const portfolio: PortfolioContent = {
 
   resume: {
     label: 'Resume PDF',
-    placeholderLabel: 'Placeholder — add public/resume.pdf',
+    description: 'Open my resume or save a copy.',
+    viewLabel: 'View resume',
+    downloadLabel: 'Download',
   },
 
   contact: {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import darkPortrait from '../assets/Neon Purple Discipline Studio.png'
-import lightPortrait from '../assets/Discipline Builds Freedom Portrait.png'
+import darkPortrait from '../assets/Neon Faith and Focus Workspace.png'
+import lightPortrait from '../assets/Royal White Aesthetic Workspace Portrait.png'
 import type { Theme } from '../context/themeContext'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useTheme } from '../hooks/useTheme'
@@ -27,6 +27,9 @@ function PortraitLayers({ theme, className, alt }: PortraitLayersProps) {
         src={portrait.src}
         alt={isActive ? alt : ''}
         aria-hidden={!isActive}
+        width={1254}
+        height={1254}
+        decoding="async"
         draggable={false}
       />
     )
