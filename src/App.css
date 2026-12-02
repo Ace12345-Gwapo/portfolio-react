@@ -9,6 +9,36 @@
   z-index: 2;
 }
 
+/* Page shell mounts as the loader splits away: whole page fades, body rises. */
+.page-shell {
+  position: relative;
+  min-height: 100svh;
+}
+.page-shell.is-revealing {
+  animation: page-shell-in 0.8s var(--ease-out) both;
+}
+.page-shell.is-revealing main {
+  animation: page-rise 0.8s var(--ease-out) both;
+}
+@keyframes page-shell-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes page-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /* Static radial gradients replace four large animated blur layers; only the layer moves. */
 .bg-glow {
   position: fixed;
@@ -369,66 +399,6 @@ nav {
 }
 .mobile-menu-cta {
   justify-content: center;
-}
-
-.intro-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9997;
-  display: grid;
-  place-items: center;
-  padding: var(--space-5);
-  background: var(--overlay);
-  backdrop-filter: blur(18px);
-}
-.intro-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-8);
-  border: 1px solid var(--panel-line);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  box-shadow: var(--shadow-violet);
-  text-align: center;
-}
-.intro-mark {
-  width: 64px;
-  height: 64px;
-  border-radius: var(--radius-md);
-  display: grid;
-  place-items: center;
-  font-family: var(--font-heading);
-  font-size: 1.1rem;
-  font-weight: 800;
-  color: var(--white);
-  background: linear-gradient(135deg, var(--pink), var(--violet));
-  box-shadow: var(--shadow-pink);
-}
-.intro-name {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  margin: 0;
-}
-.intro-skip {
-  position: absolute;
-  top: var(--space-3);
-  right: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--muted);
-  font-family: var(--font-body);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.intro-skip:hover {
-  color: var(--cyan);
-  background: var(--soft-fill-hover);
 }
 
 .nav-actions {
@@ -2376,37 +2346,6 @@ main:focus {
   display: flex;
   flex-direction: column;
 }
-.tech-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: var(--space-3);
-}
-.tech-pause-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--panel-line);
-  background: var(--caption-bg);
-  color: var(--nav-ink);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition:
-    color 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s var(--ease-out);
-}
-.tech-pause-btn:hover {
-  color: var(--violet);
-  border-color: rgba(156, 92, 255, 0.5);
-  transform: translateY(-1px);
-}
-.tech-pause-btn:active {
-  transform: translateY(0);
-}
 .tech-marquee-stack {
   display: flex;
   flex-direction: column;
@@ -2440,7 +2379,6 @@ main:focus {
 .tech-marquee-row[data-direction='right'] .tech-track {
   animation-direction: reverse;
 }
-.tech-track.is-paused,
 .tech-marquee-row:hover .tech-track,
 .tech-marquee-row:focus-within .tech-track {
   animation-play-state: paused;

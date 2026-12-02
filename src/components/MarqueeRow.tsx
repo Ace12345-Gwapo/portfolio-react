@@ -9,7 +9,6 @@ interface MarqueeRowProps {
   direction: 'left' | 'right'
   /** Seconds for one full loop. */
   duration: number
-  paused: boolean
   ariaLabel: string
 }
 
@@ -25,7 +24,6 @@ export default function MarqueeRow({
   tier,
   direction,
   duration,
-  paused,
   ariaLabel,
 }: MarqueeRowProps) {
   const rowRef = useRef<HTMLDivElement>(null)
@@ -63,7 +61,7 @@ export default function MarqueeRow({
       role="group"
       aria-label={ariaLabel}
     >
-      <div className={`tech-track${paused ? ' is-paused' : ''}`} style={style}>
+      <div className="tech-track" style={style}>
         {[0, 1].map((copy) => (
           <div
             className="tech-half"

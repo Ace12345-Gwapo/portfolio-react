@@ -1,5 +1,3 @@
-import { useState } from 'react'
-import { Pause, Play } from 'lucide-react'
 import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import type { PillSize } from '../data/portfolio'
@@ -24,12 +22,11 @@ const tiers: TechTier[] = [
 
 /**
  * "Technologies I work with" card: three seamless marquee rows grouped by the
- * existing usage tiers, a pause control, a cursor spotlight and a slowly moving
- * gradient border. Reduced-motion users get a static wrapped list instead.
+ * existing usage tiers, a cursor spotlight and a slowly moving gradient border.
+ * Rows pause on hover/focus; reduced-motion users get a static wrapped list.
  */
 export default function TechMarquee() {
   const { technologies } = portfolio
-  const [paused, setPaused] = useState(false)
   const reduceMotion = usePrefersReducedMotion()
   const cardRef = useSpotlight<HTMLDivElement>()
 
@@ -49,24 +46,6 @@ export default function TechMarquee() {
           <h2>{technologies.title}</h2>
         </div>
         <p className="lede lede-flush">{technologies.lede}</p>
-
-        {!reduceMotion && (
-          <div className="tech-toolbar">
-            <button
-              type="button"
-              className="tech-pause-btn"
-              aria-pressed={paused}
-              onClick={() => setPaused((value) => !value)}
-            >
-              {paused ? (
-                <Play size={14} aria-hidden="true" />
-              ) : (
-                <Pause size={14} aria-hidden="true" />
-              )}
-              <span>{paused ? 'Resume motion' : 'Pause motion'}</span>
-            </button>
-          </div>
-        )}
 
         {reduceMotion ? (
           <div className="tech-static">
@@ -96,7 +75,6 @@ export default function TechMarquee() {
                 tier={row.tier}
                 direction={row.direction}
                 duration={row.duration}
-                paused={paused}
                 ariaLabel={`${row.label} technologies`}
               />
             ))}
