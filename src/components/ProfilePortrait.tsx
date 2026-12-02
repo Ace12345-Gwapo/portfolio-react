@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import darkPortrait from '../assets/Neon Faith and Focus Workspace.png'
+import darkPortrait from '../assets/Neon ACE Studio of Focus.png'
 import lightPortrait from '../assets/Royal White Aesthetic Workspace Portrait.png'
 import type { Theme } from '../context/themeContext'
 import { useScrollLock } from '../hooks/useScrollLock'
