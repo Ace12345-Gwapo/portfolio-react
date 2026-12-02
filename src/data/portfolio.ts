@@ -349,7 +349,7 @@ export const portfolio: PortfolioContent = {
 
   stats: {
     title: 'By the numbers',
-    lede: 'Counts taken directly from this portfolio.',
+    lede: "A quick look at what I've built so far.",
   },
 
   resume: {

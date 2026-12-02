@@ -1,17 +1,10 @@
-import { useEffect, useRef } from 'react'
 import { ExternalLink, FolderGit2, Layers, Target } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useReducedMotion,
-  useTransform,
-} from 'motion/react'
+import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import type { Accent } from '../data/portfolio'
-import { revealItem } from '../motion/variants'
+import { useCountUp } from '../hooks/useCountUp'
+import { revealContainer, revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
 
 interface StatCardProps {
@@ -22,34 +15,26 @@ interface StatCardProps {
 }
 
 function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
-  const ref = useRef<HTMLDivElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.4 })
-  const reduceMotion = useReducedMotion()
-  const count = useMotionValue(reduceMotion ? value : 0)
-  const roundedCount = useTransform(count, (latest) => Math.round(latest))
-
-  useEffect(() => {
-    if (reduceMotion) {
-      count.set(value)
-      return
-    }
-    if (!inView) return
-
-    const controls = animate(count, value, {
-      duration: 1.1,
-      ease: 'easeOut',
-    })
-    return () => controls.stop()
-  }, [count, inView, reduceMotion, value])
+  const { ref, value: count } = useCountUp<HTMLDivElement>(value)
 
   return (
-    <div ref={ref} className={`tile stat-card stat-card-${accent}`}>
+    <motion.div
+      ref={ref}
+      className={`tile stat-card stat-card-${accent}`}
+      variants={revealItem}
+    >
       <span className="stat-icon">
         <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
       </span>
-      <motion.span className="stat-value">{roundedCount}</motion.span>
-      <span className="stat-label">{label}</span>
-    </div>
+      <span className="stat-value" aria-label={`${value} ${label.toLowerCase()}`}>
+        <span className="stat-value-number" aria-hidden="true">
+          {count}
+        </span>
+      </span>
+      <span className="stat-label" aria-hidden="true">
+        {label}
+      </span>
+    </motion.div>
   )
 }
 
@@ -88,7 +73,7 @@ function Stats() {
           {stats.lede}
         </motion.p>
 
-        <motion.div className="stats-grid" variants={revealItem}>
+        <motion.div className="stats-grid" variants={revealContainer}>
           {cards.map((card) => (
             <StatCard key={card.label} {...card} />
           ))}
