@@ -1,0 +1,227 @@
+/* Fixed dual-theme backdrop: space photo (dark) and aurora daylight (light). */
+
+.theme-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--bg);
+}
+
+.theme-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.8s ease;
+}
+
+.theme-layer-dark {
+  opacity: 1;
+}
+
+.theme-layer-light {
+  opacity: 0;
+  background: linear-gradient(160deg, #fbf8ff 0%, #efe9ff 45%, #e6fafb 100%);
+}
+
+:root[data-theme='light'] .theme-layer-dark {
+  opacity: 0;
+}
+
+:root[data-theme='light'] .theme-layer-light {
+  opacity: 1;
+}
+
+/* --- dark: space photo --- */
+.space-parallax {
+  position: absolute;
+  inset: -6%;
+  transform: translate3d(0, min(var(--bg-scroll-dark, 0px), 3vh), 0);
+  will-change: transform;
+}
+
+.space-photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.space-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.9;
+  filter: saturate(1.15);
+  transform-origin: center;
+  animation: space-drift 70s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.space-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 7, 22, 0.3), rgba(10, 7, 22, 0.52)),
+    radial-gradient(ellipse at center, transparent 45%, rgba(10, 7, 22, 0.55) 100%);
+}
+
+@keyframes space-drift {
+  from {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+  to {
+    transform: scale(1.16) translate3d(1.5%, 1%, 0);
+  }
+}
+
+/* --- light: aurora daylight --- */
+.light-parallax {
+  position: absolute;
+  inset: -4%;
+  transform: translate3d(0, min(var(--bg-scroll-light, 0px), 2vh), 0);
+  will-change: transform;
+}
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.aurora-blob {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.aurora-blob-1 {
+  left: -14vmax;
+  top: -18vmax;
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(circle, rgba(255, 92, 170, 0.55) 0%, rgba(255, 92, 170, 0) 68%);
+  animation: aurora-one 34s ease-in-out infinite alternate;
+}
+
+.aurora-blob-2 {
+  right: -16vmax;
+  top: -10vmax;
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(circle, rgba(156, 92, 255, 0.5) 0%, rgba(156, 92, 255, 0) 68%);
+  animation: aurora-two 42s ease-in-out infinite alternate;
+}
+
+.aurora-blob-3 {
+  left: 18vmax;
+  bottom: -30vmax;
+  width: 62vmax;
+  height: 62vmax;
+  background: radial-gradient(circle, rgba(49, 241, 224, 0.5) 0%, rgba(49, 241, 224, 0) 68%);
+  animation: aurora-three 38s ease-in-out infinite alternate;
+}
+
+.aurora-blob-4 {
+  right: -8vmax;
+  bottom: -22vmax;
+  width: 46vmax;
+  height: 46vmax;
+  background: radial-gradient(circle, rgba(212, 255, 61, 0.34) 0%, rgba(212, 255, 61, 0) 68%);
+  animation: aurora-four 46s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-one {
+  from {
+    transform: translate3d(-3vmax, -2vmax, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vmax, 5vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-two {
+  from {
+    transform: translate3d(3vmax, -3vmax, 0) scale(1.05);
+  }
+  to {
+    transform: translate3d(-4vmax, 4vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-three {
+  from {
+    transform: translate3d(-2vmax, 3vmax, 0) scale(1);
+  }
+  to {
+    transform: translate3d(4vmax, -4vmax, 0) scale(1.12);
+  }
+}
+
+@keyframes aurora-four {
+  from {
+    transform: translate3d(2vmax, 2vmax, 0) scale(1.04);
+  }
+  to {
+    transform: translate3d(-3vmax, -4vmax, 0) scale(1.12);
+  }
+}
+
+/* --- grid layers + grain --- */
+.theme-grid {
+  position: absolute;
+  inset: 0;
+}
+
+.theme-grid-dark {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  -webkit-mask-image: radial-gradient(circle at 50% 20%, #000, transparent 75%);
+  mask-image: radial-gradient(circle at 50% 20%, #000, transparent 75%);
+  opacity: 0.55;
+}
+
+.theme-grid-light {
+  background-image: radial-gradient(rgba(124, 58, 237, 0.22) 1.1px, transparent 1.3px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 80%);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 25%, transparent 80%);
+  animation: dot-drift 40s linear infinite;
+  will-change: transform;
+}
+
+@keyframes dot-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(26px, 26px, 0);
+  }
+}
+
+.theme-grain {
+  position: absolute;
+  inset: 0;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* Pause every moving layer while the tab is hidden. */
+.theme-background.is-paused .space-photo img,
+.theme-background.is-paused .aurora-blob,
+.theme-background.is-paused .theme-grid-light {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-photo img,
+  .aurora-blob,
+  .theme-grid-light {
+    animation: none;
+  }
+  .space-parallax,
+  .light-parallax {
+    transform: none;
+  }
+}

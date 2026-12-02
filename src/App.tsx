@@ -14,6 +14,7 @@ import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
 import ScrollProgress from './components/ScrollProgress'
+import ThemeBackground from './components/ThemeBackground'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { shouldShowLoader } from './loaderSession'
 import './App.css'
@@ -37,13 +38,7 @@ function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="bg-glow" aria-hidden="true" />
-      <div className="bg-orb bg-orb-one" aria-hidden="true" />
-      <div className="bg-orb bg-orb-two" aria-hidden="true" />
-      <div className="bg-orb bg-orb-three" aria-hidden="true" />
-      <div className="grid-overlay" aria-hidden="true" />
-      <div className="grain-overlay" aria-hidden="true" />
-      <div className="theme-fade-layer" aria-hidden="true" />
+      <ThemeBackground />
 
       {revealed && (
         <div className={pageClasses}>
