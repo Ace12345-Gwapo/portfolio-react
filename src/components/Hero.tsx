@@ -4,8 +4,7 @@ import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
-import LiveClock from './LiveClock'
-import ProfilePortrait from './ProfilePortrait'
+import HeroVisual from './HeroVisual'
 
 function Hero() {
   const { hero } = portfolio
@@ -31,15 +30,8 @@ function Hero() {
           </div>
         </motion.div>
 
-        <motion.div className="hero-photo-tile" variants={revealItem}>
-          <LiveClock />
-          {hero.orbitIcons.map((icon) => (
-            <span key={icon.label} className={`orbit-icon ${icon.className}`}>
-              {icon.label}
-            </span>
-          ))}
-          <ProfilePortrait />
-          <div className="photo-caption">{hero.caption}</div>
+        <motion.div className="hero-photo-wrap" variants={revealItem}>
+          <HeroVisual />
         </motion.div>
       </div>
     </FadeInSection>
