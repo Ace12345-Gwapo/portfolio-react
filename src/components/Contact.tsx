@@ -1,93 +1,36 @@
-import { useState } from 'react'
-import type { ChangeEvent, FormEvent } from 'react'
 import { motion } from 'motion/react'
-import type { ContactLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
 
-const emptyValues = { name: '', email: '', message: '' }
-type FormValues = typeof emptyValues
-type FieldErrors = Partial<Record<keyof FormValues, string>>
+function FacebookIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.51 1.49-3.9 3.77-3.9 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.45 2.91h-2.33V22c4.78-.76 8.44-4.92 8.44-9.94Z"
+        fill="currentColor"
+      />
+    </svg>
+  )
+}
 
-function ContactLinkItem({ link }: { link: ContactLink }) {
-  return link.href ? <a href={link.href}>{link.label}</a> : <span>{link.label}</span>
+function PinIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="10" r="2.4" fill="none" stroke="currentColor" strokeWidth="1.7" />
+    </svg>
+  )
 }
 
 function Contact() {
   const { contact } = portfolio
-  const formspreeId = import.meta.env.VITE_FORMSPREE_ID?.trim()
-  const [values, setValues] = useState<FormValues>(emptyValues)
-  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({})
-  const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
-
-  const updateField =
-    (field: keyof FormValues) =>
-    (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setValues((current) => ({ ...current, [field]: event.target.value }))
-      setFieldErrors((current) => ({ ...current, [field]: '' }))
-      setError('')
-      setSuccess('')
-    }
-
-  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const form = event.currentTarget
-    const formData = new FormData(form)
-
-    if (String(formData.get('company') ?? '').trim()) {
-      setSuccess(contact.form.formspreeSuccessMessage)
-      return
-    }
-
-    const name = values.name.trim()
-    const email = values.email.trim()
-    const message = values.message.trim()
-    const nextErrors: FieldErrors = {}
-
-    if (!name) nextErrors.name = contact.form.requiredMessage
-    if (!email) nextErrors.email = contact.form.requiredMessage
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      nextErrors.email = contact.form.invalidEmailMessage
-    }
-    if (!message) nextErrors.message = contact.form.requiredMessage
-
-    setFieldErrors(nextErrors)
-    if (Object.keys(nextErrors).length) {
-      setError('')
-      setSuccess('')
-      return
-    }
-
-    setError('')
-
-    if (!formspreeId) {
-      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`)
-      const body = encodeURIComponent(`${message}\n\nFrom: ${name}\nEmail: ${email}`)
-      setSuccess(contact.form.successMessage)
-      window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`
-      return
-    }
-
-    setIsSubmitting(true)
-    try {
-      const response = await fetch(`https://formspree.io/f/${encodeURIComponent(formspreeId)}`, {
-        method: 'POST',
-        body: formData,
-        headers: { Accept: 'application/json' },
-      })
-      if (!response.ok) throw new Error('Formspree request failed')
-
-      setSuccess(contact.form.formspreeSuccessMessage)
-      setValues(emptyValues)
-    } catch {
-      setError(contact.form.formspreeErrorMessage)
-    } finally {
-      setIsSubmitting(false)
-    }
-  }
 
   return (
     <FadeInSection id="contact">
@@ -105,88 +48,21 @@ function Contact() {
           <h2>{contact.heading}</h2>
           <p className="lede lede-flush">{contact.text}</p>
 
-          <div className="contact-links">
-            {contact.links.map((link) => (
-              <ContactLinkItem key={link.label} link={link} />
-            ))}
-          </div>
+          <a
+            className="btn btn-primary contact-facebook"
+            href={contact.facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Message me on Facebook (opens in a new tab)"
+          >
+            <FacebookIcon />
+            {contact.facebookLabel}
+          </a>
 
-          <form className="contact-form" onSubmit={handleSubmit} noValidate aria-busy={isSubmitting}>
-            <label htmlFor="contact-name">
-              <span>{contact.form.nameLabel}</span>
-              <input
-                id="contact-name"
-                type="text"
-                name="name"
-                value={values.name}
-                onChange={updateField('name')}
-                autoComplete="name"
-                aria-invalid={Boolean(fieldErrors.name)}
-                aria-describedby={fieldErrors.name ? 'contact-name-error' : undefined}
-              />
-              {fieldErrors.name && (
-                <span id="contact-name-error" className="form-error" role="alert">
-                  {fieldErrors.name}
-                </span>
-              )}
-            </label>
-            <label htmlFor="contact-email">
-              <span>{contact.form.emailLabel}</span>
-              <input
-                id="contact-email"
-                type="email"
-                name="email"
-                value={values.email}
-                onChange={updateField('email')}
-                autoComplete="email"
-                aria-invalid={Boolean(fieldErrors.email)}
-                aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
-              />
-              {fieldErrors.email && (
-                <span id="contact-email-error" className="form-error" role="alert">
-                  {fieldErrors.email}
-                </span>
-              )}
-            </label>
-            <label htmlFor="contact-message">
-              <span>{contact.form.messageLabel}</span>
-              <textarea
-                id="contact-message"
-                name="message"
-                value={values.message}
-                onChange={updateField('message')}
-                rows={4}
-                aria-invalid={Boolean(fieldErrors.message)}
-                aria-describedby={fieldErrors.message ? 'contact-message-error' : undefined}
-              />
-              {fieldErrors.message && (
-                <span id="contact-message-error" className="form-error" role="alert">
-                  {fieldErrors.message}
-                </span>
-              )}
-            </label>
-
-            <div className="honeypot" aria-hidden="true">
-              <label htmlFor="contact-company">Company</label>
-              <input id="contact-company" type="text" name="company" tabIndex={-1} autoComplete="off" />
-            </div>
-
-            <p id="contact-form-error" className={error ? 'form-error' : 'sr-only'} role="alert">
-              {error}
-            </p>
-            <p
-              id="contact-form-success"
-              className={success ? 'form-success' : 'sr-only'}
-              role="status"
-              aria-live="polite"
-            >
-              {success}
-            </p>
-
-            <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
-              {isSubmitting ? contact.form.submittingLabel : contact.form.submitLabel}
-            </button>
-          </form>
+          <p className="contact-location">
+            <PinIcon />
+            {contact.location}
+          </p>
         </motion.div>
       </div>
     </FadeInSection>

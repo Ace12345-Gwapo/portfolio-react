@@ -82,33 +82,15 @@ export interface TimelineItem {
   text: string
 }
 
-export interface ContactLink {
-  label: string
-  href?: string
-}
-
-export interface ContactFormContent {
-  nameLabel: string
-  emailLabel: string
-  messageLabel: string
-  submitLabel: string
-  submittingLabel: string
-  successMessage: string
-  formspreeSuccessMessage: string
-  formspreeErrorMessage: string
-  requiredMessage: string
-  invalidEmailMessage: string
-}
-
 export interface ContactContent {
   availability: string
   statusHeading: string
   statusText: string
   heading: string
   text: string
-  email: string
-  links: ContactLink[]
-  form: ContactFormContent
+  facebookUrl: string
+  facebookLabel: string
+  location: string
 }
 
 export interface PortfolioContent {
@@ -140,6 +122,7 @@ export interface PortfolioContent {
     lede: string
   }
   resume: {
+    visible: boolean
     label: string
     description: string
     viewLabel: string
@@ -353,6 +336,7 @@ export const portfolio: PortfolioContent = {
   },
 
   resume: {
+    visible: false,
     label: 'Resume PDF',
     description: 'Open my resume or save a copy.',
     viewLabel: 'View resume',
@@ -366,24 +350,10 @@ export const portfolio: PortfolioContent = {
     statusText:
       'Open to internships, freelance opportunities, and collaborations on interesting projects.',
     heading: "Let's talk about your project.",
-    text: 'Reach out directly — check these regularly.',
-    email: 'acedumandagan0@gmail.com',
-    links: [
-      { label: '✉ acedumandagan0@gmail.com', href: 'mailto:acedumandagan0@gmail.com' },
-      { label: '📍 Tangub City, Philippines' },
-    ],
-    form: {
-      nameLabel: 'Your name',
-      emailLabel: 'Email address',
-      messageLabel: 'Message',
-      submitLabel: 'Send message',
-      submittingLabel: 'Sending…',
-      successMessage: 'Draft opened in your email app — send it to reach me.',
-      formspreeSuccessMessage: 'Message sent. Thanks for reaching out.',
-      formspreeErrorMessage: 'Could not send right now. Please try again or use the email link above.',
-      requiredMessage: 'Please fill in all fields.',
-      invalidEmailMessage: 'Enter a valid email address.',
-    },
+    text: 'Message me on Facebook. I reply as soon as I can.',
+    facebookUrl: 'https://www.facebook.com/ace.dumandagan.7',
+    facebookLabel: 'Message me on Facebook',
+    location: 'Tangub City, Philippines',
   },
 
   footer: {

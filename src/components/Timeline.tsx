@@ -54,21 +54,23 @@ function Timeline() {
           ))}
         </motion.div>
 
-        <motion.div className="tile resume-tile" variants={revealItem}>
-          <FileText size={24} aria-hidden="true" />
-          <div className="resume-copy">
-            <h3>{resume.label}</h3>
-            <p>{resume.description}</p>
-          </div>
-          <div className="resume-actions">
-            <a className="btn btn-outline" href={resumePdf} target="_blank" rel="noreferrer">
-              {resume.viewLabel} <ExternalLink size={16} aria-hidden="true" />
-            </a>
-            <a className="btn btn-primary" href={resumePdf} download>
-              {resume.downloadLabel} <Download size={16} aria-hidden="true" />
-            </a>
-          </div>
-        </motion.div>
+        {resume.visible && (
+          <motion.div className="tile resume-tile" variants={revealItem}>
+            <FileText size={24} aria-hidden="true" />
+            <div className="resume-copy">
+              <h3>{resume.label}</h3>
+              <p>{resume.description}</p>
+            </div>
+            <div className="resume-actions">
+              <a className="btn btn-outline" href={resumePdf} target="_blank" rel="noreferrer">
+                {resume.viewLabel} <ExternalLink size={16} aria-hidden="true" />
+              </a>
+              <a className="btn btn-primary" href={resumePdf} download>
+                {resume.downloadLabel} <Download size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </motion.div>
+        )}
       </div>
     </FadeInSection>
   )
