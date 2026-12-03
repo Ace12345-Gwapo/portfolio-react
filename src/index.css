@@ -191,8 +191,7 @@
 }
 
 html {
-  background: var(--bg);
-  transition: background-color var(--duration-color) ease;
+  background: transparent;
 }
 
 * {

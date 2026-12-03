@@ -60,8 +60,8 @@
   padding: var(--space-7);
   position: relative;
   box-shadow: var(--tile-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .tag-mark {
   width: 34px;
@@ -436,8 +436,8 @@ nav {
   flex-direction: column;
   justify-content: center;
   box-shadow: var(--tile-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
 }
 .eyebrow-glow {
   display: inline-block;
@@ -486,8 +486,8 @@ nav {
     var(--tile-bg);
   border: 1px solid var(--tile-border);
   box-shadow: var(--tile-shadow);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1779,8 +1779,8 @@ main:focus {
     radial-gradient(circle at 82% 82%, rgba(49, 241, 224, 0.2), transparent 58%),
     var(--tile-bg);
   box-shadow: var(--tile-shadow), var(--shadow-violet-soft);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transform-style: preserve-3d;
 }
