@@ -336,7 +336,7 @@ export const portfolio: PortfolioContent = {
   },
 
   resume: {
-    visible: false,
+    visible: true,
     label: 'Resume PDF',
     description: 'Open my resume or save a copy.',
     viewLabel: 'View resume',

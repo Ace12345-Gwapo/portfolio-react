@@ -1,7 +1,7 @@
 import { BriefcaseBusiness, Download, ExternalLink, FileText, FolderGit2, GraduationCap } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
-import resumePdf from '../assets/resume (1).pdf'
+import resumePdf from '../assets/resume.pdf'
 import { portfolio } from '../data/portfolio'
 import type { TimelineIconName, TimelineItem } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
