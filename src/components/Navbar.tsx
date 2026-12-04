@@ -13,6 +13,7 @@ import type { NavLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useScrollLock } from '../hooks/useScrollLock'
+import SoundToggle from './SoundToggle'
 import ThemeToggle from './ThemeToggle'
 
 interface NavAnchorProps {
@@ -216,6 +217,7 @@ function Navbar() {
             </div>
 
             <div className="nav-actions">
+              <SoundToggle />
               <ThemeToggle />
               <a href="#contact" className="btn btn-primary nav-cta" onClick={closeMenus}>
                 {navbar.ctaLabel}

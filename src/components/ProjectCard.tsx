@@ -19,6 +19,7 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
       role="button"
       tabIndex={0}
       aria-label={`View details for ${project.title}`}
+      data-sound-ignore
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}

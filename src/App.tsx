@@ -16,6 +16,7 @@ import Loader from './components/Loader'
 import ScrollProgress from './components/ScrollProgress'
 import ThemeBackground from './components/background/ThemeBackground'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { useSound } from './hooks/useSound'
 import { shouldShowLoader } from './loaderSession'
 import './App.css'
 
@@ -23,6 +24,7 @@ function App() {
   const [loaderActive, setLoaderActive] = useState(() => shouldShowLoader())
   const [revealed, setRevealed] = useState(() => !loaderActive)
   const [scrollReady, setScrollReady] = useState(() => !loaderActive)
+  const { play } = useSound()
 
   useSmoothScroll(scrollReady)
 
@@ -32,6 +34,7 @@ function App() {
 
   const revealPage = () => setRevealed(true)
   const finishLoader = () => {
+    play('loaded')
     setLoaderActive(false)
     setScrollReady(true)
   }

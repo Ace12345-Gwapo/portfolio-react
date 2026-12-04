@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import type { MouseEvent } from 'react'
 import { flushSync } from 'react-dom'
 import { useReducedMotion } from 'motion/react'
+import { useSound } from '../hooks/useSound'
 import { useTheme } from '../hooks/useTheme'
 
 type ViewTransitionDocument = Document & {
@@ -11,6 +12,7 @@ type ViewTransitionDocument = Document & {
 // Compact navbar control; the icon reflects the theme that will be shown after a click.
 export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme()
+  const { play } = useSound()
   const reduceMotion = useReducedMotion()
   const fadeTimeoutRef = useRef<number | null>(null)
   const nextTheme = theme === 'dark' ? 'light' : 'dark'
@@ -23,6 +25,8 @@ export default function ThemeToggle() {
   )
 
   const handleClick = (event: MouseEvent<HTMLButtonElement>) => {
+    play('toggle')
+
     if (fadeTimeoutRef.current !== null) {
       window.clearTimeout(fadeTimeoutRef.current)
       fadeTimeoutRef.current = null
@@ -66,6 +70,7 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${nextTheme} theme`}
       title={`Switch to ${nextTheme} theme`}
       onClick={handleClick}
+      data-sound-ignore
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         {theme === 'dark' ? (

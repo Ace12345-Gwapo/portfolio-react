@@ -1,8 +1,9 @@
-import { useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { Project } from '../data/portfolio'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { useSound } from '../hooks/useSound'
 
 interface ProjectModalProps {
   project: Project | null
@@ -12,9 +13,21 @@ interface ProjectModalProps {
 function ProjectModal({ project, onClose }: ProjectModalProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const closeRef = useRef<HTMLButtonElement>(null)
+  const wasOpenRef = useRef(false)
   const reduceMotion = useReducedMotion()
+  const { play } = useSound()
 
   useScrollLock(Boolean(project))
+
+  useEffect(() => {
+    if (project && !wasOpenRef.current) play('open')
+    wasOpenRef.current = Boolean(project)
+  }, [project, play])
+
+  const handleClose = useCallback(() => {
+    play('close')
+    onClose()
+  }, [onClose, play])
 
   useEffect(() => {
     if (!project) return
@@ -23,7 +36,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     closeRef.current?.focus()
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        onClose()
+        handleClose()
         return
       }
       if (event.key !== 'Tab' || !panelRef.current) return
@@ -49,7 +62,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.removeEventListener('keydown', handleKeyDown)
       if (previousFocus && document.contains(previousFocus)) previousFocus.focus()
     }
-  }, [project, onClose])
+  }, [project, handleClose])
 
   return (
     <AnimatePresence>
@@ -57,7 +70,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
         <motion.div
           className="project-modal"
           role="presentation"
-          onClick={onClose}
+          onClick={handleClose}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
@@ -80,7 +93,8 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               type="button"
               className="project-modal-close"
               aria-label="Close project details"
-              onClick={onClose}
+              onClick={handleClose}
+              data-sound-ignore
             >
               <X size={20} aria-hidden="true" />
             </button>
