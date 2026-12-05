@@ -1,8 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import type { Project, ProjectFilterId } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
+import { PROJECT_FILTER_EVENT } from '../projectFilter'
 import FadeInSection from './FadeInSection'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
@@ -12,6 +13,18 @@ function Projects() {
   const [activeFilter, setActiveFilter] = useState<ProjectFilterId>('all')
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const closeModal = useCallback(() => setSelectedProject(null), [])
+
+  useEffect(() => {
+    const handleFilterRequest = (event: Event) => {
+      const filter = (event as CustomEvent<ProjectFilterId>).detail
+      if (projects.filters.some((item) => item.id === filter)) {
+        setActiveFilter(filter)
+      }
+    }
+
+    window.addEventListener(PROJECT_FILTER_EVENT, handleFilterRequest)
+    return () => window.removeEventListener(PROJECT_FILTER_EVENT, handleFilterRequest)
+  }, [projects.filters])
 
   const visibleProjects = useMemo(
     () =>

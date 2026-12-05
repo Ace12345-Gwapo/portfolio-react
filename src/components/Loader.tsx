@@ -1,15 +1,15 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import darkPortrait from '../assets/Neon ACE Studio of Focus.png'
-import lightPortrait from '../assets/Royal White Aesthetic Workspace Portrait.png'
+import darkPortrait from '../assets/portrait-dark-640.webp'
+import lightPortrait from '../assets/portrait-light-640.webp'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { markLoaderSeen } from '../loaderSession'
 import './Loader.css'
 
 const NAME = 'Ace F. Dumandagan'
-const MIN_DURATION = 1600
-const MAX_DURATION = 3000
-const EXIT_DURATION = 840
+const MIN_DURATION = 900
+const MAX_DURATION = 2000
+const EXIT_DURATION = 700
 
 interface LoaderProps {
   /** Fired when progress hits 100 and the exit begins; mounts the page. */

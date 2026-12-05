@@ -14,7 +14,7 @@
   inset: 0;
   overflow: hidden;
   will-change: transform;
-  transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1) 0.24s;
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1) 0.16s;
 }
 .loader-half-top {
   clip-path: inset(0 0 50% 0);
@@ -114,8 +114,8 @@
   padding: 24px;
   text-align: center;
   transition:
-    opacity 0.26s ease,
-    transform 0.26s var(--ease-out);
+    opacity 0.22s ease,
+    transform 0.22s var(--ease-out);
 }
 .loader.is-exiting .loader-center {
   opacity: 0;
@@ -142,7 +142,7 @@
   background: radial-gradient(circle, var(--violet-glow), transparent 68%);
   filter: blur(12px);
   opacity: 0;
-  animation: loader-mark-glow 3.2s ease-in-out 1.05s infinite;
+  animation: loader-mark-glow 3.2s ease-in-out 0.7s infinite;
 }
 @keyframes loader-mark-glow {
   0%,
@@ -167,7 +167,7 @@
   fill: none;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: loader-draw 0.75s var(--ease-out) 0.15s forwards;
+  animation: loader-draw 0.55s var(--ease-out) 0.05s forwards;
 }
 @keyframes loader-draw {
   to {
@@ -189,7 +189,7 @@
   box-shadow: 0 0 34px var(--violet-glow);
   opacity: 0;
   transform: scale(0.82);
-  animation: loader-mark-in 0.45s var(--ease-out) 0.6s forwards;
+  animation: loader-mark-in 0.32s var(--ease-out) 0.28s forwards;
 }
 @keyframes loader-mark-in {
   to {
@@ -211,8 +211,8 @@
   display: inline-block;
   opacity: 0;
   transform: translateY(14px);
-  animation: loader-letter 0.45s var(--ease-out) forwards;
-  animation-delay: calc(800ms + var(--i) * 20ms);
+  animation: loader-letter 0.32s var(--ease-out) forwards;
+  animation-delay: calc(300ms + var(--i) * 12ms);
 }
 @keyframes loader-letter {
   to {
@@ -230,7 +230,7 @@
   text-transform: uppercase;
   color: var(--muted);
   opacity: 0;
-  animation: loader-role-in 0.45s ease 1.15s forwards;
+  animation: loader-role-in 0.32s ease 0.45s forwards;
 }
 @keyframes loader-role-in {
   to {
@@ -272,7 +272,7 @@
   width: 32%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
   transform: translateX(-120%);
-  animation: loader-shine 1.8s ease-in-out infinite;
+  animation: loader-shine 1.4s ease-in-out infinite;
   will-change: transform;
 }
 @keyframes loader-shine {

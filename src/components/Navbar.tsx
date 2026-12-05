@@ -13,6 +13,7 @@ import type { NavLink } from '../data/portfolio'
 import { portfolio } from '../data/portfolio'
 import { useActiveSection } from '../hooks/useActiveSection'
 import { useScrollLock } from '../hooks/useScrollLock'
+import { requestProjectFilter } from '../projectFilter'
 import SoundToggle from './SoundToggle'
 import ThemeToggle from './ThemeToggle'
 
@@ -24,10 +25,15 @@ interface NavAnchorProps {
 }
 
 function NavAnchor({ link, onNavigate, isActive = false, layoutId = 'nav-active' }: NavAnchorProps) {
+  const handleClick = () => {
+    if (link.projectFilter) requestProjectFilter(link.projectFilter)
+    onNavigate()
+  }
+
   return (
     <a
       href={link.href}
-      onClick={onNavigate}
+      onClick={handleClick}
       className={isActive ? 'active' : undefined}
       aria-current={isActive ? 'location' : undefined}
     >
@@ -196,7 +202,13 @@ function Navbar() {
                     >
                       {navbar.dropdownLinks.map((link) => (
                         <li key={link.label}>
-                          <a href={link.href} onClick={closeMenus}>
+                          <a
+                            href={link.href}
+                            onClick={() => {
+                              if (link.projectFilter) requestProjectFilter(link.projectFilter)
+                              closeMenus()
+                            }}
+                          >
                             {link.label}
                           </a>
                         </li>

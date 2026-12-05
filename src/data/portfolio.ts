@@ -12,6 +12,7 @@ export type TimelineIconName = 'current' | 'projects' | 'opportunities'
 export interface NavLink {
   label: string
   href: string
+  projectFilter?: ProjectFilterId
 }
 
 export interface NavbarContent {
@@ -29,9 +30,50 @@ export interface CallToAction {
   href: string
 }
 
+export type OrbitDirection = 1 | -1
+
+export interface OrbitConfig {
+  /** Orbit radius as a percentage of the stage width. */
+  radius: number
+  /** Seconds per full revolution. */
+  duration: number
+  /** 1 for clockwise, -1 for counter-clockwise. */
+  direction: OrbitDirection
+  /** Starting angle in degrees. */
+  phase: number
+  /** Faint trail length in px. */
+  trail: number
+}
+
 export interface OrbitIcon {
   label: string
   className: OrbitIconClass
+  accent: Accent
+  tooltip: string
+  orbit: OrbitConfig
+}
+
+export interface HudReadout {
+  label: string
+  value: string
+}
+
+export interface PortraitLabels {
+  alt: string
+  openLabel: string
+  viewerLabel: string
+  closeLabel: string
+}
+
+export interface HeroHud {
+  status: HudReadout
+  node: HudReadout
+  coordinates: HudReadout
+  scan: HudReadout
+  roleLabel: string
+  roles: string[]
+  orbitLabel: string
+  portrait: PortraitLabels
 }
 
 export interface HeroContent {
@@ -42,7 +84,7 @@ export interface HeroContent {
   description: string
   primaryCta: CallToAction
   secondaryCta: CallToAction
-  caption: string
+  hud: HeroHud
   orbitIcons: OrbitIcon[]
 }
 
@@ -144,9 +186,9 @@ export const portfolio: PortfolioContent = {
     ],
     dropdownLabel: 'Projects',
     dropdownLinks: [
-      { label: 'Web Development', href: '#projects' },
-      { label: 'Mobile Development', href: '#projects' },
-      { label: 'All Projects', href: '#projects' },
+      { label: 'Web Development', href: '#projects', projectFilter: 'web' },
+      { label: 'Mobile Development', href: '#projects', projectFilter: 'mobile' },
+      { label: 'All Projects', href: '#projects', projectFilter: 'all' },
     ],
     secondaryLinks: [{ label: 'Contact', href: '#contact' }],
     ctaLabel: 'Get in touch',
@@ -161,14 +203,69 @@ export const portfolio: PortfolioContent = {
       "I'm a Computer Science student at Tangub City Global College. Most of what I build starts as coursework or a capstone need — tournament systems, attendance trackers, small tools that make a real process less annoying — then turns into something I keep improving.",
     primaryCta: { label: 'See my projects', href: '#projects' },
     secondaryCta: { label: 'Open to opportunities', href: '#contact' },
-    caption: 'BSCS Student · From Tangub City Global College',
+    hud: {
+      status: { label: 'STATUS', value: 'ONLINE' },
+      node: { label: 'NODE', value: 'AFD-2026' },
+      coordinates: { label: 'COORD', value: '8.0631° N / 123.7472° E' },
+      scan: { label: 'SCAN', value: 'ACTIVE' },
+      roleLabel: 'ROLE',
+      roles: [
+        'BSCS Student',
+        'Web Developer',
+        'Mobile App Builder',
+        'Capstone Systems Builder',
+      ],
+      orbitLabel: 'Technology orbit',
+      portrait: {
+        alt: 'Portrait of Ace F. Dumandagan',
+        openLabel: 'View full-size portrait of Ace F. Dumandagan',
+        viewerLabel: 'Full-size portrait of Ace F. Dumandagan',
+        closeLabel: 'Close portrait',
+      },
+    },
     orbitIcons: [
-      { label: 'HTML', className: 'html' },
-      { label: 'CSS', className: 'css' },
-      { label: 'JS', className: 'js' },
-      { label: 'PHP', className: 'php' },
-      { label: 'SQL', className: 'sql' },
-      { label: 'PY', className: 'py' },
+      {
+        label: 'HTML',
+        className: 'html',
+        accent: 'pink',
+        tooltip: 'HTML — semantic structure',
+        orbit: { radius: 35, duration: 44, direction: 1, phase: 0, trail: 22 },
+      },
+      {
+        label: 'CSS',
+        className: 'css',
+        accent: 'violet',
+        tooltip: 'CSS — visual systems',
+        orbit: { radius: 38, duration: 52, direction: -1, phase: 60, trail: 18 },
+      },
+      {
+        label: 'JS',
+        className: 'js',
+        accent: 'lime',
+        tooltip: 'JavaScript — interactive behavior',
+        orbit: { radius: 41, duration: 36, direction: 1, phase: 120, trail: 16 },
+      },
+      {
+        label: 'PHP',
+        className: 'php',
+        accent: 'cyan',
+        tooltip: 'PHP — server logic',
+        orbit: { radius: 36, duration: 48, direction: -1, phase: 180, trail: 20 },
+      },
+      {
+        label: 'SQL',
+        className: 'sql',
+        accent: 'violet',
+        tooltip: 'SQL — data models',
+        orbit: { radius: 39, duration: 40, direction: 1, phase: 240, trail: 18 },
+      },
+      {
+        label: 'PY',
+        className: 'py',
+        accent: 'pink',
+        tooltip: 'Python — scripting and automation',
+        orbit: { radius: 37, duration: 56, direction: -1, phase: 300, trail: 24 },
+      },
     ],
   },
 

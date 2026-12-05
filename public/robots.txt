@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ace12345-gwapo.github.io/portfolio-react/sitemap.xml

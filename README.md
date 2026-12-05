@@ -1,32 +1,72 @@
-# React + TypeScript + Vite
+# Ace F. Dumandagan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio for Ace F. Dumandagan, a BS Computer Science student at Tangub City Global College. The site presents selected web, mobile, capstone, and practice projects alongside a downloadable resume and contact details.
 
-Currently, two official plugins are available:
+Live site: https://ace12345-gwapo.github.io/portfolio-react/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- Responsive single-page layout with light and dark themes
+- Animated hero, rotating theme backgrounds, scroll reveals, and custom cursor
+- Project filtering with shareable section anchors
+- Project detail modals and live demo links where available
+- Resume preview and download
+- Opt-in interface sound effects with persisted preference
+- Reduced-motion and Save-Data support
+- Accessible focus states, keyboard controls, and scroll locking for modals
+- SEO metadata, Open Graph image, sitemap, robots file, and JSON-LD profile data
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tech Stack
 
-## Expanding the Oxlint configuration
+- React 19 and TypeScript
+- Vite 8
+- Motion
+- Lenis smooth scrolling
+- Lucide icons
+- Oxlint
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Getting Started
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Requirements: Node.js 22 or newer and npm.
+
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open the local URL printed by Vite.
+
+## Scripts
+
+```bash
+npm run dev       # Start the development server
+npm run lint      # Run Oxlint
+npm run build     # Type-check and create a production build
+npm run preview   # Preview the production build locally
+npm run deploy    # Build and publish dist to the gh-pages branch
+```
+
+## Project Structure
+
+```text
+src/
+  assets/         Optimized portraits, resume, and decorative SVGs
+  components/     Page sections, UI controls, and background scenes
+  context/        Theme and sound providers
+  data/           Central portfolio copy, links, and project data
+  hooks/          Reusable interaction and animation hooks
+  motion/         Shared Motion variants
+public/           Static SEO, icon, and social preview assets
+```
+
+Most visible copy and links live in `src/data/portfolio.ts`. Update that file to change project cards, navigation, contact details, and section text.
+
+## Deployment
+
+Pushing to `main` triggers the GitHub Actions workflow in `.github/workflows/deploy.yml`, which installs dependencies, runs lint, builds the site, and publishes `dist` to GitHub Pages.
+
+The Vite base path is configured for the `/portfolio-react/` project site in `vite.config.ts`.
+
+## Assets
+
+Portraits are served as responsive WebP files. The 640px versions load initially, while the 1254px versions are only used in the full-size portrait viewer. The resume PDF is compressed and retains its text, links, and transparent portrait cutout.

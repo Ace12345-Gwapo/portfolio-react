@@ -250,6 +250,7 @@ h3 {
 #root {
   width: 100%;
   min-height: 100svh;
+  overflow-x: clip;
 }
 
 /* Leaves room for the sticky header when an anchor scrolls a section into view. */
