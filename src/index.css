@@ -90,6 +90,10 @@
   --violet: #9c5cff;
   --lime: #d4ff3d;
 
+  --primary-grad: linear-gradient(120deg, #c2186f, #6d28d9);
+  --pink-ink: var(--pink);
+  --lime-ink: var(--lime);
+
   --pink-glow: rgba(255, 46, 154, 0.45);
   --cyan-glow: rgba(49, 241, 224, 0.4);
   --violet-glow: rgba(156, 92, 255, 0.45);
@@ -172,6 +176,7 @@
   --panel-line: rgba(10, 7, 22, 0.12);
   --ink: #150e2a;
   --muted: #4f4569;
+  --nav-bg: rgba(21, 14, 42, 0.92);
   --grid-line: rgba(10, 7, 22, 0.05);
 
   --tile-bg: rgba(255, 255, 255, 0.93);
@@ -181,6 +186,8 @@
     0 0 40px -22px rgba(156, 92, 255, 0.3);
   --accent-ink: #0f766e;
   --violet-ink: #6d28d9;
+  --pink-ink: #c2186f;
+  --lime-ink: #4d7c0f;
   --grain-opacity: 0.03;
 }
 
