@@ -7,6 +7,7 @@ import Hero from './components/Hero'
 import WhatIBuild from './components/WhatIBuild'
 import Technologies from './components/Technologies'
 import Projects from './components/Projects'
+import About from './components/About'
 import Timeline from './components/Timeline'
 import Stats from './components/Stats'
 import Contact from './components/Contact'
@@ -15,6 +16,7 @@ import CustomCursor from './components/CustomCursor'
 import Loader from './components/Loader'
 import ScrollProgress from './components/ScrollProgress'
 import ThemeBackground from './components/background/ThemeBackground'
+import { useMagneticButtons } from './hooks/useMagneticButtons'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 import { useSound } from './hooks/useSound'
 import { shouldShowLoader } from './loaderSession'
@@ -27,6 +29,7 @@ function App() {
   const { play } = useSound()
 
   useSmoothScroll(scrollReady)
+  useMagneticButtons()
 
   const pageClasses = ['page-shell', loaderActive ? 'is-revealing' : '']
     .filter(Boolean)
@@ -55,6 +58,7 @@ function App() {
             <WhatIBuild />
             <Technologies />
             <Projects />
+            <About />
             <Timeline />
             <Stats />
             <Contact />

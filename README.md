@@ -7,14 +7,17 @@ Live site: https://ace12345-gwapo.github.io/portfolio-react/
 ## Features
 
 - Responsive single-page layout with light and dark themes
-- Animated hero, rotating theme backgrounds, scroll reveals, and custom cursor
+- Holographic hero HUD with rotating theme backgrounds and a custom cursor
+- Grouped technology marquee with a static reduced-motion/Save-Data fallback
+- Featured project cards with detailed case-study modals
+- About section, journey timeline, live statistics, and a full footer
 - Project filtering with shareable section anchors
 - Project detail modals and live demo links where available
 - Resume preview and download
 - Opt-in interface sound effects with persisted preference
 - Reduced-motion and Save-Data support
 - Accessible focus states, keyboard controls, and scroll locking for modals
-- SEO metadata, Open Graph image, sitemap, robots file, and JSON-LD profile data
+- SEO metadata, font preloading, Open Graph image, sitemap, robots file, and JSON-LD profile data
 
 ## Tech Stack
 
@@ -22,7 +25,8 @@ Live site: https://ace12345-gwapo.github.io/portfolio-react/
 - Vite 8
 - Motion
 - Lenis smooth scrolling
-- Lucide icons
+- Lucide and Simple Icons
+- Fraunces and Plus Jakarta Sans, self-hosted
 - Oxlint
 
 ## Getting Started
@@ -59,7 +63,9 @@ src/
 public/           Static SEO, icon, and social preview assets
 ```
 
-Most visible copy and links live in `src/data/portfolio.ts`. Update that file to change project cards, navigation, contact details, and section text.
+Most visible copy and links live in `src/data/portfolio.ts`. Update that file to change the hero, section headings, technology groups, project case studies, About content, navigation, footer, and contact details.
+
+Background scenes can be previewed directly with the `?scene=` URL parameter, for example `?scene=synthwave` or `?scene=waves`.
 
 ## Deployment
 

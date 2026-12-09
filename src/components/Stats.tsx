@@ -3,12 +3,14 @@ import type { LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import type { Accent } from '../data/portfolio'
+import type { StatLabel } from '../data/portfolio'
 import { useCountUp } from '../hooks/useCountUp'
 import { revealContainer, revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
+import SectionHeading from './SectionHeading'
 
 interface StatCardProps {
-  label: string
+  label: StatLabel
   value: number
   icon: LucideIcon
   accent: Accent
@@ -16,6 +18,7 @@ interface StatCardProps {
 
 function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
   const { ref, value: count } = useCountUp<HTMLDivElement>(value)
+  const accessibleLabel = value === 1 ? label.singular : label.plural
 
   return (
     <motion.div
@@ -26,13 +29,13 @@ function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
       <span className="stat-icon">
         <Icon size={20} strokeWidth={2.2} aria-hidden="true" />
       </span>
-      <span className="stat-value" aria-label={`${value} ${label.toLowerCase()}`}>
+      <span className="stat-value" aria-label={`${value} ${accessibleLabel.toLowerCase()}`}>
         <span className="stat-value-number" aria-hidden="true">
           {count}
         </span>
       </span>
       <span className="stat-label" aria-hidden="true">
-        {label}
+        {accessibleLabel}
       </span>
     </motion.div>
   )
@@ -41,22 +44,27 @@ function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
 function Stats() {
   const { stats, build, technologies, projects } = portfolio
   const cards = [
-    { label: 'Build focus areas', value: build.items.length, icon: Target, accent: 'pink' as Accent },
     {
-      label: 'Technologies',
+      label: stats.labels.build,
+      value: build.items.length,
+      icon: Target,
+      accent: 'pink' as Accent,
+    },
+    {
+      label: stats.labels.technologies,
       value: technologies.pills.length,
       icon: Layers,
       accent: 'cyan' as Accent,
     },
     {
-      label: 'Projects',
+      label: stats.labels.projects,
       value: projects.items.length,
       icon: FolderGit2,
       accent: 'violet' as Accent,
     },
     {
-      label: 'Live links',
-      value: projects.items.filter((project) => project.href).length,
+      label: stats.labels.liveLinks,
+      value: projects.items.filter((project) => project.liveUrl).length,
       icon: ExternalLink,
       accent: 'lime' as Accent,
     },
@@ -65,17 +73,17 @@ function Stats() {
   return (
     <FadeInSection id="stats">
       <div className="wrap">
-        <motion.div className="head-row" variants={revealItem}>
-          <span className="tag-mark tag-pink" />
-          <h2>{stats.title}</h2>
-        </motion.div>
-        <motion.p className="lede" variants={revealItem}>
-          {stats.lede}
-        </motion.p>
+        <SectionHeading
+          accent="pink"
+          eyebrow={stats.eyebrow}
+          title={stats.title}
+          highlight={stats.highlight}
+          lede={stats.lede}
+        />
 
         <motion.div className="stats-grid" variants={revealContainer}>
           {cards.map((card) => (
-            <StatCard key={card.label} {...card} />
+            <StatCard key={card.label.plural} {...card} />
           ))}
         </motion.div>
       </div>

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { Theme } from '../../context/themeContext'
 import { usePageHidden } from '../../hooks/usePageHidden'
 import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
+import { useSaveData } from '../../hooks/useSaveData'
 import { useTheme } from '../../hooks/useTheme'
 import {
   FADE_MS,
@@ -25,13 +26,6 @@ interface SessionState {
 
 const randomIndex = (length: number) => Math.floor(Math.random() * length)
 
-function readSaveData(): boolean {
-  const connection = (
-    navigator as Navigator & { connection?: { saveData?: boolean } }
-  ).connection
-  return connection?.saveData === true
-}
-
 /**
  * Owns the active/outgoing scene pair, theme-following rotation, the crossfade
  * cleanup, and the ?scene=<id> developer override.
@@ -40,7 +34,7 @@ export function useSceneRotation() {
   const { theme } = useTheme()
   const reduceMotion = usePrefersReducedMotion()
   const pageHidden = usePageHidden()
-  const [saveData] = useState(readSaveData)
+  const saveData = useSaveData()
   const staticFrame = reduceMotion || saveData
 
   // Resolve the starting scene once per visit so every page load differs.

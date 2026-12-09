@@ -140,7 +140,8 @@ function Navbar() {
             style={{ transformOrigin: 'top center' }}
           >
             <a className="logo" href="#home" onClick={closeMenus}>
-              <span className="logo-mark">AFD</span> Ace F. Dumandagan
+              <span className="logo-mark">AFD</span>
+              <span className="logo-name">Ace F. Dumandagan</span>
             </a>
 
             <button

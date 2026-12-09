@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
-import type { PillSize, SkillPill } from '../data/portfolio'
+import type { SkillPill } from '../data/portfolio'
 import { getTechIcon } from './techIcons'
 
 interface MarqueeRowProps {
   pills: SkillPill[]
-  tier: PillSize
   direction: 'left' | 'right'
   /** Seconds for one full loop. */
   duration: number
@@ -21,7 +20,6 @@ const MAX_SETS = 14
  */
 export default function MarqueeRow({
   pills,
-  tier,
   direction,
   duration,
   ariaLabel,
@@ -55,7 +53,7 @@ export default function MarqueeRow({
   return (
     <div
       ref={rowRef}
-      className={`tech-marquee-row tech-row-${tier}`}
+      className="tech-marquee-row"
       data-direction={direction}
       tabIndex={0}
       role="group"
@@ -73,7 +71,7 @@ export default function MarqueeRow({
               return (
                 <span
                   key={`${copy}-${pill.label}-${index}`}
-                  className={`tech-chip tech-chip-${tier}`}
+                  className={`tech-chip tech-chip-${pill.size}`}
                 >
                   {Icon && <Icon className="tech-chip-icon" aria-hidden="true" />}
                   <span className="tech-chip-label">{pill.label}</span>

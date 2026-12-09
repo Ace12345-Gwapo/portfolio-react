@@ -7,6 +7,7 @@ import { PROJECT_FILTER_EVENT } from '../projectFilter'
 import FadeInSection from './FadeInSection'
 import ProjectCard from './ProjectCard'
 import ProjectModal from './ProjectModal'
+import SectionHeading from './SectionHeading'
 
 function Projects() {
   const { projects } = portfolio
@@ -39,15 +40,15 @@ function Projects() {
   return (
     <FadeInSection id="projects">
       <div className="wrap">
-        <motion.div className="head-row" variants={revealItem}>
-          <span className="tag-mark tag-cyan" />
-          <h2>{projects.title}</h2>
-        </motion.div>
-        <motion.p className="lede" variants={revealItem}>
-          {projects.lede}
-        </motion.p>
+        <SectionHeading
+          accent="cyan"
+          eyebrow={projects.eyebrow}
+          title={projects.title}
+          highlight={projects.highlight}
+          lede={projects.lede}
+        />
 
-        <LayoutGroup id="project-filters">
+        <LayoutGroup id="project-grid">
           <motion.div
             className="project-filters"
             role="group"
@@ -73,19 +74,19 @@ function Projects() {
               </button>
             ))}
           </motion.div>
+
+          <p className="sr-only" role="status" aria-live="polite">
+            {`Showing ${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'} in ${activeFilterLabel}.`}
+          </p>
+
+          <div className="project-grid">
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project) => (
+                <ProjectCard key={project.title} project={project} onOpen={setSelectedProject} />
+              ))}
+            </AnimatePresence>
+          </div>
         </LayoutGroup>
-
-        <p className="sr-only" role="status" aria-live="polite">
-          {`Showing ${visibleProjects.length} ${visibleProjects.length === 1 ? 'project' : 'projects'} in ${activeFilterLabel}.`}
-        </p>
-
-        <motion.div className="project-grid" layout variants={revealItem}>
-          <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project) => (
-              <ProjectCard key={project.title} project={project} onOpen={setSelectedProject} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
       </div>
 
       <ProjectModal project={selectedProject} onClose={closeModal} />

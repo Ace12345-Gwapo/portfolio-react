@@ -2,6 +2,7 @@ import { motion } from 'motion/react'
 import { portfolio } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
 import FadeInSection from './FadeInSection'
+import SocialGlyph from './SocialGlyph'
 
 function FacebookIcon() {
   return (
@@ -63,6 +64,21 @@ function Contact() {
             <PinIcon />
             {contact.location}
           </p>
+
+          <ul className="contact-socials" aria-label="Other profiles">
+            {contact.socials.map((social) => (
+              <li key={social.label}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${social.label} profile (opens in a new tab)`}
+                >
+                  <SocialGlyph name={social.icon} size={19} />
+                </a>
+              </li>
+            ))}
+          </ul>
         </motion.div>
       </div>
     </FadeInSection>

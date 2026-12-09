@@ -9,18 +9,8 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion'
 import { useTilt } from '../hooks/useTilt'
 import FloatingChip from './FloatingChip'
 import LiveClock from './LiveClock'
+import { useSaveData } from '../hooks/useSaveData'
 import ProfilePortrait from './ProfilePortrait'
-
-function useSaveData() {
-  const [saveData] = useState(() => {
-    const connection = (
-      navigator as Navigator & { connection?: { saveData?: boolean } }
-    ).connection
-    return Boolean(connection?.saveData)
-  })
-
-  return saveData
-}
 
 function useTypewriter(words: string[], enabled: boolean, paused: boolean) {
   const [wordIndex, setWordIndex] = useState(0)
@@ -79,16 +69,19 @@ function HudStat({
   )
 }
 
+const orbitLanes = ([1, 2] as const).map((lane) => {
+  const chips = portfolio.hero.orbitIcons.filter((chip) => chip.orbit.lane === lane)
+  return { lane, radius: chips[0]?.orbit.radius ?? 0, chips }
+})
+
 function orbitStyle(chip: OrbitIcon, index: number): CSSProperties {
-  const { radius, duration, phase, trail } = chip.orbit
+  const { duration, phase } = chip.orbit
   const delay = -((phase / 360) * duration)
 
   return {
-    '--orbit-size': `${radius * 2}%`,
     '--orbit-duration': `${duration}s`,
     '--orbit-delay': `${delay}s`,
     '--orbit-phase': `${phase}deg`,
-    '--orbit-trail': `${trail}px`,
     '--orbit-glow': `var(--${chip.accent}-glow)`,
     '--enter-delay': `${180 + index * 80}ms`,
   } as CSSProperties
@@ -103,7 +96,7 @@ export default function HeroVisual() {
   const tilt = useTilt<HTMLDivElement>()
   const paused = !inView || pageHidden
   const parallaxRef = useParallax<HTMLDivElement>({ enabled: !staticMode && !paused })
-  const { hud, orbitIcons } = portfolio.hero
+  const { hud } = portfolio.hero
   const typedRole = useTypewriter(hud.roles, !staticMode, paused)
 
   const classes = [
@@ -129,37 +122,47 @@ export default function HeroVisual() {
       <span className="hud-bracket hud-bracket-br" aria-hidden="true" />
 
       <div ref={viewRef} className="hero-parallax-layer">
-        <div className="hud-topbar">
+        <div className="hud-zone hud-header hud-topbar">
           <HudStat readout={hud.status} className="hud-status" />
           <LiveClock />
           <HudStat readout={hud.node} className="hud-node" align="end" />
         </div>
 
-        <div ref={parallaxRef} className="hero-stage">
-          <div className="photo-parallax">
-            <span className="photo-glow" aria-hidden="true" />
-            <ProfilePortrait />
-          </div>
+        <div className="hud-zone hud-center">
+          <div ref={parallaxRef} className="hero-stage">
+            <div className="photo-parallax">
+              <span className="photo-glow" aria-hidden="true" />
+              <ProfilePortrait />
+            </div>
 
-          <div className="orbit-field" role="group" aria-label={hud.orbitLabel}>
-            {orbitIcons.map((chip, index) => (
-              <div
-                key={chip.className}
-                className={`orbit${chip.orbit.direction === -1 ? ' is-reverse' : ''}`}
-                style={orbitStyle(chip, index)}
-              >
-                <div className="orbit-rotor">
-                  <span className="orbit-trail" aria-hidden="true" />
-                  <div className="orbit-counter">
-                    <FloatingChip chip={chip} />
-                  </div>
+            <div className="orbit-field" role="group" aria-label={hud.orbitLabel}>
+              {orbitLanes.map((orbitLane) => (
+                <div
+                  key={orbitLane.lane}
+                  className={`orbit-lane orbit-lane-${orbitLane.lane}`}
+                  style={{ '--lane-size': `${orbitLane.radius * 2}cqw` } as CSSProperties}
+                >
+                  {orbitLane.chips.map((chip, index) => (
+                    <div
+                      key={chip.className}
+                      className={`orbit${chip.orbit.direction === -1 ? ' is-reverse' : ''}`}
+                      style={orbitStyle(chip, index)}
+                    >
+                      <div className="orbit-rotor">
+                        <span className="orbit-trail" aria-hidden="true" />
+                        <div className="orbit-counter">
+                          <FloatingChip chip={chip} />
+                        </div>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="hud-bottombar">
+        <div className="hud-zone hud-footer hud-bottombar">
           <HudStat readout={hud.coordinates} className="hud-coord" />
           <p className="photo-caption" aria-label={`${hud.roleLabel}: ${hud.roles.join(', ')}`}>
             <span className="caption-label" aria-hidden="true">

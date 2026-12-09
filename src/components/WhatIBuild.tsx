@@ -6,6 +6,7 @@ import type { BuildIconName } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
 import { useTilt } from '../hooks/useTilt'
 import FadeInSection from './FadeInSection'
+import SectionHeading from './SectionHeading'
 
 const buildIcons: Record<BuildIconName, LucideIcon> = {
   campus: GraduationCap,
@@ -19,18 +20,20 @@ function BuildCard({ item }: { item: (typeof portfolio.build.items)[number] }) {
   const Icon = buildIcons[item.icon]
 
   return (
-    <article
+    <motion.article
       ref={ref}
       className={`tile spotlight-card build-card ${item.className}`}
+      variants={revealItem}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
       <span className={`swatch swatch-${item.accent}`}>
-        <Icon size={16} strokeWidth={2.2} aria-hidden="true" />
+        <Icon size={22} strokeWidth={2.1} aria-hidden="true" />
       </span>
       <h3>{item.title}</h3>
       <p className={item.mutedOnDark ? 'muted-on-dark' : undefined}>{item.description}</p>
-    </article>
+      <span className="build-highlight">{item.highlight}</span>
+    </motion.article>
   )
 }
 
@@ -40,19 +43,19 @@ function WhatIBuild() {
   return (
     <FadeInSection id="build">
       <div className="wrap">
-        <motion.div className="head-row" variants={revealItem}>
-          <span className="tag-mark tag-pink" />
-          <h2>{build.title}</h2>
-        </motion.div>
-        <motion.p className="lede" variants={revealItem}>
-          {build.lede}
-        </motion.p>
+        <SectionHeading
+          accent="pink"
+          eyebrow={build.eyebrow}
+          title={build.title}
+          highlight={build.highlight}
+          lede={build.lede}
+        />
 
-        <motion.div className="build-grid" variants={revealItem}>
+        <div className="build-grid">
           {build.items.map((item) => (
             <BuildCard key={item.title} item={item} />
           ))}
-        </motion.div>
+        </div>
       </div>
     </FadeInSection>
   )

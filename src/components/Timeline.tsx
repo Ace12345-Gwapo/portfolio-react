@@ -7,6 +7,7 @@ import type { TimelineIconName, TimelineItem } from '../data/portfolio'
 import { revealItem } from '../motion/variants'
 import { useTilt } from '../hooks/useTilt'
 import FadeInSection from './FadeInSection'
+import SectionHeading from './SectionHeading'
 
 const timelineIcons: Record<TimelineIconName, LucideIcon> = {
   current: GraduationCap,
@@ -19,9 +20,10 @@ function TimelineCard({ item }: { item: TimelineItem }) {
   const Icon = timelineIcons[item.icon]
 
   return (
-    <article
+    <motion.article
       ref={ref}
       className="tile spotlight-card timeline-card"
+      variants={revealItem}
       onPointerMove={onPointerMove}
       onPointerLeave={onPointerLeave}
     >
@@ -30,7 +32,7 @@ function TimelineCard({ item }: { item: TimelineItem }) {
       </span>
       <h3>{item.title}</h3>
       <p>{item.text}</p>
-    </article>
+    </motion.article>
   )
 }
 
@@ -40,19 +42,19 @@ function Timeline() {
   return (
     <FadeInSection id="journey">
       <div className="wrap">
-        <motion.div className="head-row" variants={revealItem}>
-          <span className="tag-mark tag-lime" />
-          <h2>{timeline.title}</h2>
-        </motion.div>
-        <motion.p className="lede" variants={revealItem}>
-          {timeline.lede}
-        </motion.p>
+        <SectionHeading
+          accent="lime"
+          eyebrow={timeline.eyebrow}
+          title={timeline.title}
+          highlight={timeline.highlight}
+          lede={timeline.lede}
+        />
 
-        <motion.div className="timeline-grid" variants={revealItem}>
+        <div className="timeline-grid">
           {timeline.items.map((item) => (
             <TimelineCard key={item.title} item={item} />
           ))}
-        </motion.div>
+        </div>
 
         {resume.visible && (
           <motion.div className="tile resume-tile" variants={revealItem}>

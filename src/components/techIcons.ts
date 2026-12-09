@@ -6,12 +6,16 @@ import {
   SiFirebase,
   SiFlutter,
   SiGit,
+  SiGithub,
   SiHtml5,
   SiJavascript,
   SiPhp,
   SiPython,
+  SiReact,
   SiSqlite,
   SiSupabase,
+  SiTypescript,
+  SiVite,
 } from 'react-icons/si'
 
 /**
@@ -23,6 +27,8 @@ const techIcons: Record<string, IconType> = {
   HTML: SiHtml5,
   CSS: SiCss,
   JavaScript: SiJavascript,
+  React: SiReact,
+  TypeScript: SiTypescript,
   Flutter: SiFlutter,
   Firebase: SiFirebase,
   'SQL / SQLite': SiSqlite,
@@ -32,6 +38,8 @@ const techIcons: Record<string, IconType> = {
   Dart: SiDart,
   Supabase: SiSupabase,
   'REST APIs': Webhook as unknown as IconType,
+  Vite: SiVite,
+  GitHub: SiGithub,
 }
 
 export function getTechIcon(label: string): IconType | null {

@@ -18,17 +18,24 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
+const prefersSaveData = () => {
+  if (typeof navigator === 'undefined') return false
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+  return connection?.saveData === true
+}
+
 const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3)
 
 /**
  * Animates a number from 0 to `target` with an ease-out curve, starting once the
- * attached element enters the viewport. Reduced-motion users get the final value.
+ * attached element enters the viewport. Reduced-motion and Save-Data users get
+ * the final value immediately.
  */
 export function useCountUp<T extends HTMLElement = HTMLElement>(
   target: number,
   { duration = 1400, startOnView = true, once = true }: CountUpOptions = {},
 ): CountUpResult<T> {
-  const [reduceMotion] = useState(prefersReducedMotion)
+  const [reduceMotion] = useState(() => prefersReducedMotion() || prefersSaveData())
   const ref = useRef<T>(null)
   const [value, setValue] = useState(() => (reduceMotion ? target : 0))
   const frameRef = useRef<number | null>(null)

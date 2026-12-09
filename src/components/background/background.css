@@ -1287,64 +1287,37 @@
 
 /* --- readability on the busier scenes --- */
 :root[data-scene='synthwave'] {
-  --tile-bg: rgba(20, 14, 48, 0.82);
-  --scene-veil: rgba(8, 3, 26, 0.62);
+  --tile-bg: rgba(20, 14, 48, 0.9);
 }
 :root[data-scene='aurora'] {
-  --tile-bg: rgba(16, 12, 40, 0.78);
-  --scene-veil: rgba(4, 9, 22, 0.58);
+  --tile-bg: rgba(16, 12, 40, 0.88);
 }
 :root[data-scene='waves'] {
-  --tile-bg: rgba(255, 255, 255, 0.84);
-  --scene-veil: rgba(250, 247, 255, 0.76);
+  --tile-bg: rgba(255, 255, 255, 0.92);
 }
 :root[data-scene='pastel'] {
-  --tile-bg: rgba(255, 255, 255, 0.82);
-  --scene-veil: rgba(255, 251, 255, 0.78);
+  --tile-bg: rgba(255, 255, 255, 0.92);
 }
-.wrap > .head-row,
-.wrap > .lede,
-footer {
-  position: relative;
-  isolation: isolate;
+
+/* Decoration stays atmospheric instead of competing with copy. */
+.bg-sun {
+  left: -16vmin;
+  top: -18vmin;
+  width: 50vmin;
+  height: 50vmin;
+  opacity: 0.62;
 }
-:root:is(
-    [data-scene='synthwave'],
-    [data-scene='aurora'],
-    [data-scene='waves'],
-    [data-scene='pastel']
-  )
-  .wrap
-  > .head-row::before,
-:root:is(
-    [data-scene='synthwave'],
-    [data-scene='aurora'],
-    [data-scene='waves'],
-    [data-scene='pastel']
-  )
-  .wrap
-  > .lede::before {
-  content: '';
-  position: absolute;
-  inset: -10px -16px;
-  z-index: -1;
-  border-radius: 18px;
-  background: var(--scene-veil);
-  backdrop-filter: blur(10px);
-  pointer-events: none;
-}
-:root:is(
-    [data-scene='synthwave'],
-    [data-scene='aurora'],
-    [data-scene='waves'],
-    [data-scene='pastel']
-  )
-  footer::before {
-  content: '';
+.bg-glyphs {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: var(--scene-veil);
-  backdrop-filter: blur(10px);
-  pointer-events: none;
+  opacity: 0.55;
+}
+.bg-jelly {
+  opacity: 0.5;
+}
+.bg-orb2 {
+  opacity: 0.55;
+}
+.bg-ray {
+  opacity: 0.55;
 }

@@ -1,13 +1,25 @@
 import { useCallback, useEffect, useRef } from 'react'
+import type { ReactNode } from 'react'
 import { ExternalLink, X } from 'lucide-react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { portfolio } from '../data/portfolio'
 import type { Project } from '../data/portfolio'
 import { useScrollLock } from '../hooks/useScrollLock'
 import { useSound } from '../hooks/useSound'
+import { GithubGlyph } from './BrandGlyphs'
 
 interface ProjectModalProps {
   project: Project | null
   onClose: () => void
+}
+
+function CaseStudyBlock({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <section className="case-study-block">
+      <h4>{label}</h4>
+      {children}
+    </section>
+  )
 }
 
 function ProjectModal({ project, onClose }: ProjectModalProps) {
@@ -64,6 +76,10 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
     }
   }, [project, handleClose])
 
+  const githubHref =
+    project?.githubUrl ??
+    portfolio.contact.socials.find((social) => social.icon === 'github')?.href
+
   return (
     <AnimatePresence>
       {project && (
@@ -82,6 +98,7 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-modal-title"
+            aria-describedby="project-modal-summary"
             onClick={(event) => event.stopPropagation()}
             initial={{ opacity: 0, y: reduceMotion ? 0 : 20, scale: reduceMotion ? 1 : 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -99,29 +116,95 @@ function ProjectModal({ project, onClose }: ProjectModalProps) {
               <X size={20} aria-hidden="true" />
             </button>
 
-            {project.badge && <span className="flagship-badge">{project.badge}</span>}
-            <h3 id="project-modal-title">{project.title}</h3>
-            <p>{project.description}</p>
-            <div className="tech-tags">
-              {project.tags.map((tag) => (
-                <span key={tag} className="tech-tag">
-                  {tag}
+            <div className={`project-modal-hero project-modal-hero-${project.accent}`}>
+              {project.image ? (
+                <img
+                  src={project.image.src}
+                  alt={project.image.alt}
+                  width={project.image.width}
+                  height={project.image.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span className="project-modal-hero-fallback" aria-hidden="true">
+                  {project.title
+                    .split(' ')
+                    .filter((word) => /^[A-Za-z0-9]/.test(word))
+                    .slice(0, 3)
+                    .map((word) => word[0])
+                    .join('')}
                 </span>
-              ))}
+              )}
             </div>
 
-            {project.href ? (
-              <a
-                className="btn btn-primary project-modal-link"
-                href={project.href}
-                target="_blank"
-                rel="noreferrer"
-              >
-                Open live project <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="project-modal-note">No public link provided.</span>
+            <div className="project-modal-heading">
+              {project.badge && <span className="flagship-badge">{project.badge}</span>}
+              {project.role && <span className="project-modal-role">{project.role}</span>}
+            </div>
+            <h3 id="project-modal-title">{project.title}</h3>
+            <p id="project-modal-summary">{project.description}</p>
+
+            {(project.liveUrl || githubHref) && (
+              <div className="project-modal-actions">
+                {project.liveUrl && (
+                  <a
+                    className="btn btn-primary project-modal-link"
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Open live project <ExternalLink size={16} aria-hidden="true" />
+                  </a>
+                )}
+                {githubHref && (
+                  <a
+                    className="btn btn-outline project-modal-link"
+                    href={githubHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <GithubGlyph size={16} /> GitHub
+                  </a>
+                )}
+              </div>
             )}
+
+            <div className="project-case-study">
+              {project.problem && (
+                <CaseStudyBlock label="Problem">
+                  <p>{project.problem}</p>
+                </CaseStudyBlock>
+              )}
+              {project.solution && (
+                <CaseStudyBlock label="Solution">
+                  <p>{project.solution}</p>
+                </CaseStudyBlock>
+              )}
+              {project.highlights?.length && (
+                <CaseStudyBlock label="What I built">
+                  <ul>
+                    {project.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                </CaseStudyBlock>
+              )}
+              <CaseStudyBlock label="Stack">
+                <div className="tech-tags">
+                  {project.tags.map((tag) => (
+                    <span key={tag} className="tech-tag">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </CaseStudyBlock>
+              {project.learned && (
+                <CaseStudyBlock label="What I learned">
+                  <p>{project.learned}</p>
+                </CaseStudyBlock>
+              )}
+            </div>
           </motion.div>
         </motion.div>
       )}
